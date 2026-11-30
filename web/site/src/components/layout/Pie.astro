@@ -35,7 +35,10 @@ const actual = Astro.url.pathname;
   /* Píntega: de pie sobre el borde de arriba del pie, a la derecha. El borde (--contraluz-borde, como las siluetas
      de ponentes) hace que se vea negra sobre el fondo oscuro. */
   .salamandra {
-    position: absolute; bottom: calc(100% - 2px); right: clamp(.5rem, 4vw, 3rem); width: clamp(110px, 22vw, 160px); height: auto;
+    /* Se ve de tres cuartos: las patas del otro lado están más arriba en el dibujo. Baja lo justo (7 % del ancho)
+       para que esas también pisen el borde; las de delante quedan sobre el dorado, como suelo en perspectiva. */
+    --ancho: clamp(110px, 22vw, 160px);
+    position: absolute; bottom: calc(100% - var(--ancho) * .07); right: clamp(.5rem, 4vw, 3rem); width: var(--ancho); height: auto;
     filter: drop-shadow(0 0 1px var(--contraluz-borde)); pointer-events: none; user-select: none;
   }
   /* Entra andando desde la derecha mientras el pie aparece (solo se mueve con el scroll del visitante; sin
