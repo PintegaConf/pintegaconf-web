@@ -1,6 +1,9 @@
 ---
 // Pie: redes sociales, distintivos y enlaces a FAQ y páginas legales. Es un <nav> (los lectores de pantalla lo anuncian como
 // navegación) y el enlace de la página actual lleva aria-current="page".
+// La píntega del pie es decorativa (alt=""): al llegar al final de la página entra andando y se queda apoyada en el borde.
+import { Image } from "astro:assets";
+import salamandra from "../../assets/marca/salamandra.svg";
 import { enlacesPie } from "../../data/navegacion";
 import Distintivos from "./Distintivos.astro";
 import Redes from "./Redes.astro";
@@ -17,13 +20,40 @@ const actual = Astro.url.pathname;
       </>
     ))}
   </nav>
+  <Image class="salamandra" src={salamandra} alt="" width={170} />
 </footer>
 
 <style>
-  .site-footer { background: var(--gold); color: var(--ink); text-align: center; font-family: var(--f-sans); font-size: 16px; padding: .75rem 1rem; }
+  .site-footer { background: var(--gold); color: var(--ink); text-align: center; font-family: var(--f-sans); font-size: 16px; padding: .75rem 1rem;
+    position: relative; overflow-x: clip; view-timeline: --pie; }
   nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: .35rem; }
   /* Objetivo táctil de al menos 24×24 px (WCAG 2.5.8) */
   a { display: inline-block; min-height: 24px; padding: .35rem .3rem; text-decoration: none; border-radius: 4px; }
   a:hover, a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
   .sep { user-select: none; }
+
+  /* Píntega: de pie sobre el borde de arriba del pie, a la derecha. El borde (--contraluz-borde, como las siluetas
+     de ponentes) hace que se vea negra sobre el fondo oscuro. */
+  .salamandra {
+    position: absolute; bottom: calc(100% - 2px); right: clamp(.5rem, 4vw, 3rem); width: clamp(110px, 22vw, 160px); height: auto;
+    filter: drop-shadow(0 0 1px var(--contraluz-borde)); pointer-events: none; user-select: none;
+  }
+  /* Entra andando desde la derecha mientras el pie aparece (solo se mueve con el scroll del visitante; sin
+     soporte o con reducir movimiento, está quieta en su sitio). */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .salamandra { animation: paseo linear both; animation-timeline: --pie; animation-range: entry 0% entry 100%; }
+    }
+  }
+  @keyframes paseo {
+    0%   { translate: 40vw 0; }
+    15%  { translate: 34vw -4px; }
+    30%  { translate: 28vw 0; }
+    45%  { translate: 22vw -4px; }
+    60%  { translate: 16vw 0; }
+    75%  { translate: 10vw -4px; }
+    90%  { translate: 4vw 0; }
+    100% { translate: 0 0; }
+  }
+  @media print { .salamandra { display: none; } }
 </style>
