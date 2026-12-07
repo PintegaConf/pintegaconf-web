@@ -20,7 +20,7 @@ const { id, nombre, subtitulo, redes } = Astro.props;
   <div class="caja">
     <form method="dialog">
       <button class="cerrar" aria-label="Cerrar">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg>
       </button>
     </form>
     <div class="foto"><slot name="foto" /></div>
@@ -51,10 +51,11 @@ const { id, nombre, subtitulo, redes } = Astro.props;
   .cerrar {
     width: 44px; height: 44px; border-radius: 50%;
     display: grid; place-items: center; padding: 0;
-    border: 1.5px solid var(--gold); background: transparent; color: var(--accent-text);
+    border: 1.5px solid var(--gold); background: var(--gold); color: var(--ink);   /* círculo dorado lleno: se ve dónde cerrar */
     cursor: pointer; transition: background .2s, color .2s;
   }
-  .cerrar:hover { background: var(--gold); color: var(--ink); }
+  .cerrar:hover { background: var(--ink); color: var(--gold); }
+  @media (forced-colors: active) { .cerrar { border-color: ButtonText; } }
 
   /* Foto: redonda con borde dorado. Ilustraciones (siluetas, rostros del equipo): en un marco redondo
      oscuro; --suelo hace que el fundido de la silueta acabe en el mismo color que el marco */
