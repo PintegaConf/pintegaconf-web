@@ -41,6 +41,10 @@ const actual = Astro.url.pathname;
     position: absolute; bottom: calc(100% - var(--ancho) * .07); right: clamp(.5rem, 4vw, 3rem); width: var(--ancho); height: auto;
     filter: drop-shadow(0 0 1px var(--contraluz-borde)); pointer-events: none; user-select: none;
   }
+  /* Con sitio a la derecha de los distintivos (fila de ~910 px centrada), dentro del pie, abajo a la derecha. */
+  @media (min-width: 1400px) {
+    .salamandra { bottom: .6rem; }
+  }
   /* Entra andando desde la derecha mientras el pie aparece (solo se mueve con el scroll del visitante; sin
      soporte o con reducir movimiento, está quieta en su sitio). */
   @media (prefers-reduced-motion: no-preference) {
