@@ -73,11 +73,14 @@ main:focus { outline: none; box-shadow: none; }
   /* Fila y columna fijas al tamaño del hueco: con una fila automática, un logo poco apaisado (Diseñarte)
      la estiraba con su alto natural antes de aplicar el max-height en %, y quedaba más abajo del centro. */
   height: 115px; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center;
-  background: var(--slot-bg); border: 1.5px dashed rgba(253, 195, 48, .45);
+  /* El velo va sobre un fondo opaco para que no se vea el rastro de huellas que pasa por debajo; dentro de
+     un panel el fondo ya es el del panel (--slot-fondo: transparent) */
+  background: linear-gradient(var(--slot-bg), var(--slot-bg)) var(--slot-fondo, var(--bg)); border: 1.5px dashed rgba(253, 195, 48, .45);
   color: var(--slot-text); font-family: var(--f-sans); font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
   transition: border-color .25s, background .25s;
 }
-.logo-slot:hover { border-color: var(--gold); background: rgba(253, 195, 48, .05); }
+.logo-slot:hover { border-color: var(--gold); background: linear-gradient(rgba(253, 195, 48, .05), rgba(253, 195, 48, .05)) var(--slot-fondo, var(--bg)); }
+.panel { --slot-fondo: transparent; }
 /* Los logos reales se ven en blanco (oscuro) o negro (claro) y recuperan su color al pasar el ratón */
 .logo-slot img { max-width: 78%; max-height: 66%; object-fit: contain; filter: var(--logo-filter); opacity: .85; transition: filter .3s, opacity .3s; }
 .logo-slot:hover img { filter: none; opacity: 1; }
