@@ -18,7 +18,8 @@ ya trae el panel, los QR, las facturas y los reembolsos, y no hay tiempo para de
   módulos filtrados de Chispa, Llama y Hoguera del evento 2561671 (`widget.weezevent.com/ticket/<clave>?id_evenement=2561671&locale=es-ES&code=42734`).
   Para hacer uno nuevo: **Canales de venta → Módulos de venta de entradas → Crear nuevo módulo → Nuevo widget filtrado** (nombre,
   evento, la tarifa y el idioma **español**); del código que da, la URL entre `data-src="…"` y `data-width`. Su script (`weez.js`) no se usa.
-- **Early bird:** cada entrada tiene además su tarifa early bird (31-10-2026; precio y plazo sin pasar a la web todavía). Para que
+- **Early bird:** cada entrada tiene además su tarifa early bird (31-10-2026). De momento (9-12-2026) solo se vende la Chispa early bird, a 15 €, con el mismo enlace del módulo de Chispa;
+  Llama y Hoguera están ocultas en la web. Plazo del early bird por confirmar. Para que
   el enlace no cambie, el módulo de cada entrada debe llevar sus dos tarifas, y la normal empezar «sustituyendo» a la early bird
   (que necesita fecha de fin o cupo; las dos visibles en Internet). Si el módulo solo admite una tarifa, al acabar el early bird
   hay que crear módulos nuevos y cambiar los tres enlaces.
