@@ -6,7 +6,8 @@
 // (nombre, precio y lo que la distingue) y al abrirla salen lo que incluye y el talón. scripts/entradas/selector.ts
 // las cierra en una columna y las deja fijas en escritorio; sin JS, todas abiertas.
 // Con la venta aún cerrada (ventaAbierta = false), el talón dice «Muy pronto a la venta» y no es un enlace.
-import { entradas, ventaAbierta } from "../../data/entradas";
+// Solo salen las que no están ocultas; si queda una sola, va centrada y siempre abierta (también en móvil).
+import { entradas, entradasALaVenta, ventaAbierta } from "../../data/entradas";
 ---
 <svg class="defs" aria-hidden="true" focusable="false">
   <!-- La llamita del logo en un solo trazado: el hueco de dentro (evenodd) deja ver el papel, como el recorte del logo -->
@@ -15,16 +16,16 @@ import { entradas, ventaAbierta } from "../../data/entradas";
   </symbol>
 </svg>
 <!-- role="list": Safari quita la semántica de lista cuando no hay viñetas -->
-<ul class="tarifas" role="list">
-  {entradas.map((e, i) => (
+<ul class:list={["tarifas", { una: entradasALaVenta.length === 1 }]} role="list">
+  {entradasALaVenta.map((e) => (
     <li>
       <details class="tarifa" open>
         <summary class="tarifa-cabecera">
           <span class="llamas" aria-hidden="true">
-            {Array.from({ length: i + 1 }, () => <svg viewBox="0 0 16.9 35.3"><use href="#llama-entrada" /></svg>)}
+            {Array.from({ length: entradas.indexOf(e) + 1 }, () => <svg viewBox="0 0 16.9 35.3"><use href="#llama-entrada" /></svg>)}
           </span>
-          <h3 class="tarifa-nombre">{e.nombre}</h3>
-          <span class="precio">{e.precio}&nbsp;€ <small>IVA incluido</small></span>
+          <h3 class="tarifa-nombre">{e.nombre}{e.earlyBird !== undefined && <small> early bird</small>}</h3>
+          <span class="precio">{e.earlyBird ?? e.precio}&nbsp;€ <small>IVA incluido</small></span>
           <span class="resumen">{e.resumen}</span>
           <svg class="flecha-abrir" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </summary>
@@ -73,6 +74,7 @@ import { entradas, ventaAbierta } from "../../data/entradas";
   .llamas { grid-area: llamas; display: flex; gap: .35rem; margin-bottom: .9rem; }
   .llamas svg { width: 17px; height: 36px; }
   .tarifa-nombre { grid-area: nombre; margin: 0; font: 700 30px/1.1 var(--f-head); }
+  .tarifa-nombre small { display: block; margin-top: .3rem; font: 700 12px/1.3 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; }
   .precio { grid-area: precio; margin-top: .25rem; font: 700 56px/1 var(--f-head); }
   .precio small { display: block; margin-top: .4rem; font: 700 11px/1.3 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; }
   .resumen, .flecha-abrir { display: none; }
@@ -103,14 +105,19 @@ import { entradas, ventaAbierta } from "../../data/entradas";
   }
   @media (prefers-reduced-motion: reduce) { .tarifas > li, .tarifa-talon svg, .flecha-abrir { transition: none; } }
   @media (max-width: 1240px) { .tarifas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; } }
+  /* Una sola entrada: centrada, sin hueco de más para líneas que no tiene y sin flecha (no se pliega) */
+  @media (min-width: 981px) { .tarifas.una { grid-template-columns: minmax(0, 330px); } }
+  .una .incluye { min-height: 0; }
+  .una .flecha-abrir { display: none; }
 
   /* Una columna: desplegables. Cerrado, una fila compacta con lo que distingue a cada entrada; abierto, la entrada entera */
   @media (max-width: 980px) {
     .tarifas { grid-template-columns: 1fr; gap: 1.25rem; max-width: 440px; margin-inline: auto; }
     .tarifas > li:hover, .tarifas > li:focus-within { transform: none; }
+    .tarifas:not(.una) .tarifa-cabecera { cursor: pointer; }
     .tarifa-cabecera {
       grid-template-columns: 1fr auto auto; grid-template-areas: "llamas precio flecha" "nombre precio flecha" "resumen resumen flecha";
-      column-gap: .9rem; align-items: center; padding: 1rem 1.2rem; cursor: pointer;
+      column-gap: .9rem; align-items: center; padding: 1rem 1.2rem;
     }
     .llamas { margin-bottom: .35rem; gap: .25rem; }
     .llamas svg { width: 12px; height: 25px; }
