@@ -1,20 +1,21 @@
 // Selector de entradas: con una sola columna (móvil y tablet) cada entrada es un desplegable cerrado, para ver las tres
 // de un vistazo sin tanto scroll (y que nadie se quede solo con la primera, la más barata). En escritorio van abiertas y
-// la cabecera no despliega nada. Sin JS, todas abiertas: el HTML trae `open`.
+// la cabecera no despliega nada. Sin JS, todas abiertas: el HTML trae `open`. Si solo hay una a la venta, siempre abierta.
 import { UNA_COLUMNA, requerido } from "../lib/medios";
 
 const tarifas = document.querySelectorAll<HTMLDetailsElement>("details.tarifa");
+const plegables = () => UNA_COLUMNA.matches && tarifas.length > 1;
 
 function ajustar() {
   for (const tarifa of tarifas) {
-    tarifa.open = !UNA_COLUMNA.matches;
-    requerido<HTMLElement>("summary", tarifa).tabIndex = UNA_COLUMNA.matches ? 0 : -1;
+    tarifa.open = !plegables();
+    requerido<HTMLElement>("summary", tarifa).tabIndex = plegables() ? 0 : -1;
   }
 }
 
 for (const tarifa of tarifas) {
   requerido<HTMLElement>("summary", tarifa).addEventListener("click", (e) => {
-    if (!UNA_COLUMNA.matches) e.preventDefault();
+    if (!plegables()) e.preventDefault();
   });
 }
 ajustar();
