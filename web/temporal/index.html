@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" class="venta-pronto">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -180,6 +180,11 @@
   .llamas { grid-area: llamas; display: flex; gap: .35rem; margin-bottom: .9rem; }
   .llamas svg { width: 17px; height: 36px; }
   .tarifa-nombre { grid-area: nombre; margin: 0; font: 700 30px/1.1 var(--f-head); }
+  .tarifa-nombre small { display: block; margin-top: .3rem; font: 700 12px/1.3 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; }
+  /* Una sola entrada (.tarifas.una): centrada, sin hueco de más para líneas que no tiene y sin flecha (no se pliega) */
+  @media (min-width: 901px) { .tarifas.una { grid-template-columns: minmax(0, 330px); justify-content: center; } }
+  .una .incluye { min-height: 0; }
+  .una .flecha-abrir { display: none; }
   .precio { grid-area: precio; margin-top: .25rem; font: 700 56px/1 var(--f-head); }
   .precio small { display: block; margin-top: .4rem; font: 700 11px/1.3 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; }
   .resumen, .flecha-abrir { display: none; }
@@ -290,8 +295,9 @@
     .tarifas > li:hover, .tarifas > li:focus-within { transform: none; }
     .tarifa-cabecera {
       grid-template-columns: 1fr auto auto; grid-template-areas: "llamas precio flecha" "nombre precio flecha" "resumen resumen flecha";
-      column-gap: .9rem; align-items: center; padding: 1rem 1.2rem; cursor: pointer;
+      column-gap: .9rem; align-items: center; padding: 1rem 1.2rem;
     }
+    .tarifas:not(.una) .tarifa-cabecera { cursor: pointer; }
     .llamas { margin-bottom: .35rem; gap: .25rem; }
     .llamas svg { width: 12px; height: 25px; }
     .tarifa-nombre { font-size: 26px; }
@@ -399,13 +405,13 @@
         <symbol id="si" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
         <symbol id="no" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
       </svg>
-      <ul class="tarifas" role="list">
+      <ul class="tarifas una" role="list">
         <li>
           <details class="tarifa" open>
             <summary class="tarifa-cabecera">
               <span class="llamas" aria-hidden="true"><svg viewBox="0 0 16.9 35.3"><use href="#llama"/></svg></span>
-              <h3 class="tarifa-nombre">Chispa</h3>
-              <span class="precio">30&nbsp;€ <small>IVA incluido</small></span>
+              <h3 class="tarifa-nombre">Chispa<small> early bird</small></h3>
+              <span class="precio">15&nbsp;€ <small>IVA incluido</small></span>
               <span class="resumen">Sin post-evento</span>
               <svg class="flecha-abrir" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
@@ -418,12 +424,14 @@
             <p class="tarifa-talon solo-pronto">Muy pronto a la venta <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
           </details>
         </li>
+        <!-- De momento (9-12-2026) solo se vende la Chispa early bird: Llama y Hoguera ocultas. Para volver a enseñarlas,
+             quitar este comentario y la clase «una» de .tarifas (y oculta: true en web/site/src/data/entradas.ts)
         <li>
           <details class="tarifa" open>
             <summary class="tarifa-cabecera">
               <span class="llamas" aria-hidden="true"><svg viewBox="0 0 16.9 35.3"><use href="#llama"/></svg><svg viewBox="0 0 16.9 35.3"><use href="#llama"/></svg></span>
               <h3 class="tarifa-nombre">Llama</h3>
-              <span class="precio">40&nbsp;€ <small>IVA incluido</small></span>
+              <span class="precio">50&nbsp;€ <small>IVA incluido</small></span>
               <span class="resumen">Con post-evento</span>
               <svg class="flecha-abrir" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
@@ -441,7 +449,7 @@
             <summary class="tarifa-cabecera">
               <span class="llamas" aria-hidden="true"><svg viewBox="0 0 16.9 35.3"><use href="#llama"/></svg><svg viewBox="0 0 16.9 35.3"><use href="#llama"/></svg><svg viewBox="0 0 16.9 35.3"><use href="#llama"/></svg></span>
               <h3 class="tarifa-nombre">Hoguera</h3>
-              <span class="precio">60&nbsp;€ <small>IVA incluido</small></span>
+              <span class="precio">70&nbsp;€ <small>IVA incluido</small></span>
               <span class="resumen">Con post-evento y regalo</span>
               <svg class="flecha-abrir" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
@@ -455,6 +463,7 @@
             <p class="tarifa-talon solo-pronto">Muy pronto a la venta <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
           </details>
         </li>
+        -->
       </ul>
       <ol class="pasos" role="list">
         <li><span><strong>Elige tu entrada</strong> y pulsa «Comprar»: se abre Weezevent, nuestra plataforma de venta.</span></li>

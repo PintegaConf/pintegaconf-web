@@ -8,7 +8,7 @@ import { evento, fecha, mayuscula } from "./evento";
 // Venta abierta en Weezevent. Mientras sea false, las entradas se ven con su precio pero los talones dicen «Muy pronto a
 // la venta» y no enlazan (con la venta cerrada, Weezevent enseña una página en blanco). Al abrir la venta, ponerlo a
 // true y, en la web temporal, quitar la clase venta-pronto de <html>.
-export const ventaAbierta: boolean = false;
+export const ventaAbierta: boolean = true;
 
 const BASE = [
   { texto: `${mayuscula(fecha(evento.preEvento.fecha, "dia"))} · pre-evento`, incluido: true },
@@ -18,23 +18,30 @@ const BASE = [
 export const entradas = [
   {
     nombre: "Chispa",
-    precio: 30,
+    precio: 25,
+    earlyBird: 15,   // mientras dure, es el precio que se enseña (y la tarifa que vende su módulo de Weezevent)
     resumen: "Sin post-evento",   // lo que la distingue: se ve con el desplegable cerrado (móvil)
     incluye: [...BASE, { texto: "Sin post-evento", incluido: false }],
     tienda: "https://widget.weezevent.com/ticket/3dc446fe-73e3-42d7-81bb-ea62f7945ecf?id_evenement=2561671&locale=es-ES&code=42734",
   },
   {
     nombre: "Llama",
-    precio: 40,
+    precio: 50,
+    oculta: true,
     resumen: "Con post-evento",
     incluye: [...BASE, { texto: "Post-evento del sábado", incluido: true }],
     tienda: "https://widget.weezevent.com/ticket/f2d3c92d-3014-4ac0-bbba-a48f554f7780?id_evenement=2561671&locale=es-ES&code=42734",
   },
   {
     nombre: "Hoguera",
-    precio: 60,
+    precio: 70,
+    oculta: true,
     resumen: "Con post-evento y regalo",
     incluye: [...BASE, { texto: "Post-evento del sábado", incluido: true }, { texto: "Regalo de Píntega Conf", incluido: true }],
     tienda: "https://widget.weezevent.com/ticket/79abd7ec-4040-4d6a-b9e9-31f136fc9728?id_evenement=2561671&locale=es-ES&code=42734",
   },
 ];
+
+// De momento (9-12-2026) solo se vende la Chispa early bird: Llama y Hoguera llevan `oculta: true`. Para volver a
+// enseñarlas, quitar esa línea (y descomentarlas en la web temporal).
+export const entradasALaVenta = entradas.filter((e) => !e.oculta);
