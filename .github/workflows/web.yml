@@ -175,6 +175,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: write # para lanzar deploy.yml
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
@@ -182,3 +183,11 @@ jobs:
           SHA: ${{ github.event.pull_request.head.sha }}
           REPO: ${{ github.repository }}
         run: gh pr merge "$PR" --repo "$REPO" --rebase --match-head-commit "$SHA" --delete-branch
+
+      # Una fusión hecha con el token automático no dispara otros workflows (regla de GitHub), así que
+      # deploy.yml no saltaba solo y la web no se publicaba. workflow_dispatch es la excepción a esa regla.
+      - name: Publicar en el servidor (deploy.yml)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh workflow run deploy.yml --repo "$REPO" --ref main
