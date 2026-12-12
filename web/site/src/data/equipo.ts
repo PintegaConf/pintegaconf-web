@@ -51,7 +51,7 @@ export interface Miembro {
   redes?: { nombre: NombreRed; url: string }[];
 }
 
-// PROVISIONAL (1-11-2026): texto de relleno hasta que cada persona pase su descripción y sus redes.
+// PROVISIONAL (1-11-2026): texto de relleno para quien aún no ha pasado su descripción y sus redes (Carlos).
 // Quitar antes de publicar la web completa (ver «Pendiente» en claude/CLAUDE.md).
 const RELLENO = {
   bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.",
@@ -75,13 +75,65 @@ const ilustraciones = {
 
 export const ilustracionPorDefecto: Ilustracion = ilustraciones.yisus;
 
-// Orden de la sección EQUIPO (también el del carrusel en móvil). Yisus = Jesús.
+// Orden de la sección EQUIPO (también el del carrusel en móvil).
 export const equipo: Miembro[] = [
-  { nombre: "Jesús", rol: "Organización", fila: "atras", ilustracion: ilustraciones.yisus, ...RELLENO },
-  { nombre: "Iria", rol: "Organización", fila: "delante", ilustracion: ilustraciones.iria, ...RELLENO },
-  { nombre: "Matías", rol: "Organización", fila: "atras", ilustracion: ilustraciones.matias, ...RELLENO },
-  { nombre: "Nacho", rol: "Organización", fila: "delante", ilustracion: ilustraciones.nacho, ...RELLENO },
-  { nombre: "Tiziana", rol: "Organización", fila: "delante", ilustracion: ilustraciones.tiziana, ...RELLENO },
-  { nombre: "Daniel", rol: "Organización", fila: "atras", ilustracion: ilustraciones.daniel, ...RELLENO },
+  {
+    nombre: "Yisus",
+    rol: "Maestro Cervecero Errante",
+    fila: "atras",
+    ilustracion: ilustraciones.yisus,
+    bio: "Profesor y un habitual de casi cualquier evento tech en Galicia. Le encanta aprender, compartir y charlar con calma… especialmente si hay una cerveza por medio.",
+    redes: [{ nombre: "LinkedIn", url: "https://www.linkedin.com/in/jesusperezrocafernandez" }],
+  },
+  {
+    nombre: "Iria",
+    rol: "Programadora junior en Seidor",
+    fila: "delante",
+    ilustracion: ilustraciones.iria,
+    bio: "Tras estudiar DAW, trabaja con sistemas legacy y le encanta ayudar a la gente. También tiene pasión por meterse en todos los saraos posibles, como ser organizadora de GDG Coruña. Si tienes dudas no dudes en preguntarle :)",
+    redes: [
+      { nombre: "LinkedIn", url: "https://www.linkedin.com/in/iria-hidalgo-novoa/" },
+      { nombre: "GitHub", url: "https://github.com/Iriahn" },
+      { nombre: "Instagram", url: "https://www.instagram.com/austin_astro/" },
+    ],
+  },
+  {
+    nombre: "Matías",
+    rol: "DevOps Engineer en Allenta",
+    fila: "atras",
+    ilustracion: ilustraciones.matias,
+    bio: "Poca vergüenza, habla hasta por los codos, perfeccionista exagerado y no sabe quedarse quieto, parecen cosas malas pero cuando las sumas creas a alguien que origina planes y apoya a comunidades. Ingeniero de sistemas avanzando hacia la nube y automatización.",
+    redes: [
+      { nombre: "LinkedIn", url: "https://www.linkedin.com/in/matias-garrid0/" },
+      { nombre: "Instagram", url: "https://www.instagram.com/matiasgarrid0/" },
+    ],
+  },
+  {
+    nombre: "Nacho",
+    rol: "Administrador de sistemas de monitorización",
+    fila: "delante",
+    ilustracion: ilustraciones.nacho,
+    bio: "Trabaja con entornos productivos y le gusta simplificar. Organiza Sysarmy Galicia.",
+    redes: [
+      { nombre: "LinkedIn", url: "https://www.linkedin.com/in/ignacioespositobusto/" },
+      { nombre: "Instagram", url: "https://www.instagram.com/esposito.ignacio/" },
+    ],
+  },
+  {
+    nombre: "Tiziana",
+    rol: "Desarrolladora Full-Stack",
+    fila: "delante",
+    ilustracion: ilustraciones.tiziana,
+    bio: "Amaña los fregados que asustan (a ella no parece asustarle >:D). Amante de la lectura, la música y del caos.",
+    redes: [{ nombre: "LinkedIn", url: "https://www.linkedin.com/in/tizianaamica/" }],
+  },
+  {
+    nombre: "Daniel",
+    rol: "Desarrollador Full-Stack",
+    fila: "atras",
+    ilustracion: ilustraciones.daniel,
+    bio: "Se deja liar para estas cosas y ayuda siempre que se necesite. Le gusta el rol así que adaptarse al papel de organizador no le cuesta nada.",
+    redes: [{ nombre: "LinkedIn", url: "https://www.linkedin.com/in/daniel-isasi-pi%C3%B1eiro/" }],
+  },
   { nombre: "Carlos", rol: "Organización", fila: "delante", ilustracion: ilustraciones.carlos, ...RELLENO },
 ];

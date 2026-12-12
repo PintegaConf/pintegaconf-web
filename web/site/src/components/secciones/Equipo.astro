@@ -40,7 +40,7 @@ const miembros = equipo.map((m, indice) => {
       <div class="formation-inner" id="equipo-lista" role="list" aria-label="Miembros del equipo">
         {miembros.map((m) => (
           <div class="operative" role="listitem" data-fila={m.fila} data-col={m.columna} data-indice={m.indice} data-ventana={m.ventana}>
-            {/* Botón con nombre ("Jesús, Organización"): al enfocarlo se destapa la persona, igual que con el ratón
+            {/* Botón con nombre ("Iria, Programadora junior en Seidor"): al enfocarlo se destapa la persona, igual que con el ratón
                 (WCAG 2.1.1), y abre su ventana. Dentro solo puede haber contenido de línea: spans, no divs. */}
             <button type="button" class="dossier" aria-label={`${m.nombre}, ${m.rol}`} aria-haspopup="dialog">
               <span class="frame">
