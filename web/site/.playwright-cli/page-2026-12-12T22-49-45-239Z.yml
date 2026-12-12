@@ -1,0 +1,289 @@
+- generic [active] [ref=e1]:
+  - link "Saltar al contenido" [ref=e2] [cursor=pointer]:
+    - /url: "#contenido"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Píntega Conf '27 — inicio" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - img "Píntega Conf '27" [ref=e6]
+      - navigation "Principal" [ref=e7]:
+        - link "Qué es" [ref=e8] [cursor=pointer]:
+          - /url: /#pintega
+        - link "Agenda" [ref=e9] [cursor=pointer]:
+          - /url: /#agenda
+        - link "Ponentes" [ref=e10] [cursor=pointer]:
+          - /url: /#ponentes
+        - link "Patrocinadores" [ref=e11] [cursor=pointer]:
+          - /url: /#patrocinadores
+        - link "Equipo" [ref=e12] [cursor=pointer]:
+          - /url: /#equipo
+        - link "Comunidades" [ref=e13] [cursor=pointer]:
+          - /url: /#comunidades
+      - link "Entradas" [ref=e14] [cursor=pointer]:
+        - /url: /#entradas
+      - button "Cambiar a modo oscuro" [ref=e15] [cursor=pointer]
+  - navigation "Secciones" [ref=e19]:
+    - button "Cerrar menú" [ref=e20] [cursor=pointer]
+    - list [ref=e23]:
+      - listitem [ref=e24]:
+        - link "Qué es" [ref=e25] [cursor=pointer]:
+          - /url: /#pintega
+      - listitem [ref=e26]:
+        - link "Agenda" [ref=e27] [cursor=pointer]:
+          - /url: /#agenda
+      - listitem [ref=e28]:
+        - link "Ponentes" [ref=e29] [cursor=pointer]:
+          - /url: /#ponentes
+      - listitem [ref=e30]:
+        - link "Patrocinadores" [ref=e31] [cursor=pointer]:
+          - /url: /#patrocinadores
+      - listitem [ref=e32]:
+        - link "Equipo" [ref=e33] [cursor=pointer]:
+          - /url: /#equipo
+      - listitem [ref=e34]:
+        - link "Comunidades" [ref=e35] [cursor=pointer]:
+          - /url: /#comunidades
+      - listitem [ref=e36]:
+        - link "Entradas" [ref=e37] [cursor=pointer]:
+          - /url: /#entradas
+      - listitem [ref=e38]:
+        - link "Ediciones" [ref=e39] [cursor=pointer]:
+          - /url: /ediciones/
+      - listitem [ref=e40]:
+        - button "Cambiar a modo oscuro" [ref=e41] [cursor=pointer]: Modo oscuro
+  - main [ref=e42]:
+    - generic [ref=e43]:
+      - generic [ref=e45]:
+        - paragraph [ref=e46]: Conferencia tecnológica · A Coruña
+        - heading [level=1] [ref=e47]:
+          - text: El punto de encuentro de las
+          - emphasis [ref=e48]: comunidades tech
+        - paragraph [ref=e49]: "Un viernes de pre-evento para ir abriendo boca y un sábado lleno de charlas, networking y alguna que otra sorpresa. Para todos los perfiles: estudiantes, desarrolladores, profesionales IT y cualquier persona con curiosidad por la tecnología."
+        - list [ref=e50]:
+          - listitem [ref=e51]:
+            - generic [ref=e55]:
+              - strong [ref=e56]: Sábado 10 de abril
+              - text: 2027 · día de charlas
+          - listitem [ref=e57]:
+            - generic [ref=e61]:
+              - strong [ref=e62]: Rectorado UDC
+              - text: A Coruña
+          - listitem [ref=e63]:
+            - generic [ref=e66]:
+              - strong [ref=e67]: Viernes 9 · pre-evento
+              - text: lugar por anunciar
+        - generic [ref=e68]:
+          - link "Compra tu entrada" [ref=e69] [cursor=pointer]:
+            - /url: "#entradas"
+          - link "Ver agenda" [ref=e75] [cursor=pointer]:
+            - /url: "#agenda"
+      - button "Pausar animación" [ref=e77] [cursor=pointer]
+    - generic [ref=e84]:
+      - generic [ref=e85]:
+        - heading "PÍNTEGA CONF" [level=2] [ref=e86]
+        - paragraph [ref=e87]: "PÍNTEGA CONF es la evolución de Lareira Conf: un punto de encuentro para todos los apasionados por la tecnología."
+        - paragraph [ref=e88]: Queremos reunir a los miembros de las distintas comunidades técnicas y a otros desarrolladores, estudiantes y profesionales IT en un espacio donde puedan aprender, compartir experiencias y conectar con otros lareireiros.
+        - paragraph [ref=e89]: Queremos que descubras gente con la que puedas compartir conocimientos e inspiración, para seguir impulsando el sector IT. Únete y sé parte del comienzo de esta aventura.
+      - generic [ref=e90]:
+        - heading "El formato" [level=3] [ref=e91]
+        - list [ref=e92]:
+          - listitem [ref=e93]:
+            - generic [ref=e94]: Viernes 9 · Pre-evento
+            - text: Para conocernos y abrir boca antes del gran día. Sin charlas. Lugar por anunciar.
+          - listitem [ref=e95]:
+            - generic [ref=e96]: Sábado 10 · El gran día
+            - text: Charlas, ponentes, patrocinadores y networking en el Rectorado de la UDC.
+          - listitem [ref=e97]:
+            - generic [ref=e98]: Para todos los perfiles
+            - text: Gente de distintas edades, trayectorias y cargos, tanto en el público como entre los ponentes.
+    - generic [ref=e100]:
+      - heading "AGENDA" [level=2] [ref=e101]
+      - generic [ref=e103]:
+        - generic [ref=e104]:
+          - heading "Día 1 · Viernes 9 de abril" [level=3] [ref=e105]
+          - paragraph [ref=e106]: "Pre-evento: sin charlas, un primer encuentro para conocernos. Lugar por anunciar; muy pronto daremos los detalles."
+        - generic [ref=e107]:
+          - heading "Día 2 · Sábado 10 de abril" [level=3] [ref=e108]
+          - paragraph [ref=e109]: "El día de las charlas, en el Rectorado de la UDC. Horario en preparación: muy pronto publicaremos ponentes y horarios."
+    - generic [ref=e111]:
+      - heading "PONENTES" [level=2] [ref=e112]
+      - list [ref=e113]:
+        - listitem [ref=e114]:
+          - generic [ref=e117]: "?"
+          - heading [level=3] [ref=e118]:
+            - button "Próximamente" [ref=e119] [cursor=pointer]
+          - paragraph [ref=e120]: Ponente por anunciar
+        - listitem [ref=e121]:
+          - generic [ref=e124]: "?"
+          - heading [level=3] [ref=e125]:
+            - button "Próximamente" [ref=e126] [cursor=pointer]
+          - paragraph [ref=e127]: Ponente por anunciar
+        - listitem [ref=e128]:
+          - generic [ref=e131]: "?"
+          - heading [level=3] [ref=e132]:
+            - button "Próximamente" [ref=e133] [cursor=pointer]
+          - paragraph [ref=e134]: Ponente por anunciar
+        - listitem [ref=e135]:
+          - generic [ref=e138]: "?"
+          - heading [level=3] [ref=e139]:
+            - button "Próximamente" [ref=e140] [cursor=pointer]
+          - paragraph [ref=e141]: Ponente por anunciar
+        - listitem [ref=e142]:
+          - generic [ref=e145]: "?"
+          - heading [level=3] [ref=e146]:
+            - button "Próximamente" [ref=e147] [cursor=pointer]
+          - paragraph [ref=e148]: Ponente por anunciar
+        - listitem [ref=e149]:
+          - generic [ref=e152]: "?"
+          - heading [level=3] [ref=e153]:
+            - button "Próximamente" [ref=e154] [cursor=pointer]
+          - paragraph [ref=e155]: Ponente por anunciar
+      - generic [ref=e156]:
+        - paragraph [ref=e157]: ¿Quieres dar una charla en Píntega Conf?
+        - link "Quiero ser ponente" [ref=e158] [cursor=pointer]:
+          - /url: https://pintegaconf-dossier.my.canva.site/pintegaconf27-dossier-ponentes-pdf
+    - generic [ref=e160]:
+      - heading "PATROCINADORES" [level=2] [ref=e161]
+      - generic [ref=e162]:
+        - article [ref=e163]:
+          - heading "Basilisco" [level=3] [ref=e164]
+          - paragraph [ref=e165]: Patrocinio oro
+          - generic [ref=e166]:
+            - link "Raiola Networks (se abre en otra pestaña)" [ref=e167] [cursor=pointer]:
+              - /url: https://raiolanetworks.com/
+              - img "Raiola Networks" [ref=e168]
+            - link "Next Digital (se abre en otra pestaña)" [ref=e169] [cursor=pointer]:
+              - /url: https://www.nextdigital.es/
+              - img "Next Digital" [ref=e170]
+            - link "Allenta (se abre en otra pestaña)" [ref=e171] [cursor=pointer]:
+              - /url: https://allenta.com/
+              - img "Allenta" [ref=e172]
+        - article [ref=e173]:
+          - heading "Tritón" [level=3] [ref=e174]
+          - paragraph [ref=e175]: Patrocinio plata
+          - link "Teimas (se abre en otra pestaña)" [ref=e177] [cursor=pointer]:
+            - /url: https://www.teimas.com/
+            - img "Teimas" [ref=e178]
+      - generic [ref=e179]:
+        - paragraph [ref=e180]: ¿Quieres que tu empresa impulse la comunidad tech?
+        - link "Patrocina Píntega Conf" [ref=e181] [cursor=pointer]:
+          - /url: https://pintegaconf-dossier.my.canva.site
+    - generic [ref=e183]:
+      - heading "COLABORADORES" [level=2] [ref=e184]
+      - generic [ref=e185]:
+        - link "Diseñarte (se abre en otra pestaña)" [ref=e186] [cursor=pointer]:
+          - /url: https://diseniarte.com/
+          - img "Diseñarte" [ref=e187]
+        - generic [aria-hidden] [ref=e188]: Tu logo
+        - generic [aria-hidden] [ref=e189]: Tu logo
+    - generic [ref=e191]:
+      - heading "EQUIPO" [level=2] [ref=e192]
+      - list "Miembros del equipo" [ref=e194]:
+        - listitem:
+          - button "Yisus, Maestro Cervecero Errante"
+        - listitem:
+          - button "Iria, Programadora junior en Seidor"
+        - listitem:
+          - button "Matías, DevOps Engineer en Allenta"
+        - listitem:
+          - button "Nacho, Administrador de sistemas de monitorización"
+        - listitem:
+          - button "Tiziana, Desarrolladora Full-Stack"
+        - listitem:
+          - button "Daniel, Desarrollador Full-Stack"
+        - listitem:
+          - button "Carlos, Organización"
+      - button "Pausar animación" [ref=e195] [cursor=pointer]
+    - generic [ref=e200]:
+      - heading "COMUNIDADES" [level=2] [ref=e201]
+      - paragraph [ref=e202]: Muy pronto anunciaremos quiénes participan.
+      - generic [ref=e203]:
+        - generic [aria-hidden] [ref=e204]: Comunidad
+        - generic [aria-hidden] [ref=e205]: Comunidad
+        - generic [aria-hidden] [ref=e206]: Comunidad
+    - generic [ref=e208]:
+      - heading "ENTRADAS" [level=2] [ref=e209]
+      - list [ref=e210]:
+        - listitem [ref=e211]:
+          - group [ref=e212]:
+            - generic "Chispa early bird 15 € IVA incluido" [ref=e213]:
+              - heading "Chispa early bird" [level=3] [ref=e217]:
+                - text: Chispa
+                - generic [ref=e218]: early bird
+              - generic [ref=e219]:
+                - text: 15 €
+                - generic [ref=e220]: IVA incluido
+            - list [ref=e221]:
+              - listitem [ref=e222]:
+                - generic [ref=e225]: Viernes 9 · pre-evento
+              - listitem [ref=e226]:
+                - generic [ref=e229]: Sábado 10 · charlas
+              - listitem [ref=e230]:
+                - generic [ref=e233]: Sin post-evento
+            - link "Comprar Chispa" [ref=e234] [cursor=pointer]:
+              - /url: https://widget.weezevent.com/ticket/3dc446fe-73e3-42d7-81bb-ea62f7945ecf?id_evenement=2561671&locale=es-ES&code=42734
+      - generic [ref=e238]:
+        - heading "Cómo se compra" [level=3] [ref=e239]
+        - list [ref=e240]:
+          - listitem [ref=e241]:
+            - generic [ref=e242]:
+              - strong [ref=e243]: Elige tu entrada
+              - text: "y pulsa «Comprar»: se abre Weezevent, nuestra plataforma de venta."
+          - listitem [ref=e244]:
+            - generic [ref=e245]:
+              - strong [ref=e246]: Paga en su página segura.
+              - text: ¿Necesitas factura? Pídela al pagar.
+          - listitem [ref=e247]:
+            - generic [ref=e248]:
+              - strong [ref=e249]: Te llega un email con tu entrada
+              - text: "y su código QR: así sabes que la compra está hecha. Enséñalo en la puerta, en el móvil o impreso."
+        - paragraph [ref=e250]:
+          - text: ¿No te ha llegado? Mira en spam o escríbenos a
+          - link "info@pintegaconf.es" [ref=e251] [cursor=pointer]:
+            - /url: mailto:info@pintegaconf.es
+          - text: ". Qué datos se piden y para qué:"
+          - link "política de privacidad" [ref=e252] [cursor=pointer]:
+            - /url: /privacidad/
+          - text: .
+  - contentinfo [ref=e253]:
+    - list "Píntega Conf en redes sociales" [ref=e254]:
+      - listitem [ref=e255]:
+        - link "LinkedIn" [ref=e256] [cursor=pointer]:
+          - /url: https://www.linkedin.com/company/pintega-conf
+      - listitem [ref=e261]:
+        - link "Instagram" [ref=e262] [cursor=pointer]:
+          - /url: https://www.instagram.com/pintegaconf/
+      - listitem [ref=e268]:
+        - link "X" [ref=e269] [cursor=pointer]:
+          - /url: https://x.com/pintegaconf
+    - list "Compromisos de esta web" [ref=e273]:
+      - listitem [ref=e274]:
+        - link "Accesible · WCAG 2.2 AA (autoevaluación)" [ref=e275] [cursor=pointer]:
+          - /url: /accesibilidad/
+      - listitem [ref=e280]:
+        - link "Sin cookies ni rastreadores" [ref=e281] [cursor=pointer]:
+          - /url: /cookies/
+      - listitem [ref=e289]:
+        - link "Privacidad por diseño" [ref=e290] [cursor=pointer]:
+          - /url: /seguridad/
+      - listitem [ref=e295]:
+        - link "Tu tarjeta nunca pasa por esta web" [ref=e296] [cursor=pointer]:
+          - /url: /seguridad/
+    - navigation "Información y legal" [ref=e301]:
+      - link "FAQS" [ref=e302] [cursor=pointer]:
+        - /url: /faq/
+      - generic [aria-hidden] [ref=e303]: ·
+      - link "EDICIONES ANTERIORES" [ref=e304] [cursor=pointer]:
+        - /url: /ediciones/
+      - generic [aria-hidden] [ref=e305]: ·
+      - link "CÓDIGO DE CONDUCTA" [ref=e306] [cursor=pointer]:
+        - /url: /codigo-de-conducta/
+      - generic [aria-hidden] [ref=e307]: ·
+      - link "AVISO LEGAL" [ref=e308] [cursor=pointer]:
+        - /url: /aviso-legal/
+      - generic [aria-hidden] [ref=e309]: ·
+      - link "POLÍTICA DE PRIVACIDAD" [ref=e310] [cursor=pointer]:
+        - /url: /privacidad/
+      - generic [aria-hidden] [ref=e311]: ·
+      - link "POLÍTICA DE COOKIES" [ref=e312] [cursor=pointer]:
+        - /url: /cookies/
