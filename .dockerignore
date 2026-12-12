@@ -3,4 +3,5 @@
 *
 !web/nginx.conf
 !web/temporal/
+!web/ediciones/
 **/.DS_Store

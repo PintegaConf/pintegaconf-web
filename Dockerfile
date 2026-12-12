@@ -11,3 +11,5 @@ FROM nginxinc/nginx-unprivileged:1.31.6-alpine@sha256:b9241c6e7b8e9a862f129d8d41
 
 COPY web/nginx.conf /etc/nginx/conf.d/default.conf
 COPY web/temporal/ /usr/share/nginx/html/
+# Ediciones anteriores (Lareira Conf 2025 y 2026), copias estáticas: ver web/tools/archivar-lareira.sh
+COPY web/ediciones/ /usr/share/nginx/html/ediciones/
