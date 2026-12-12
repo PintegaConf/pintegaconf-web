@@ -166,6 +166,10 @@
      enlazan (con la venta cerrada, Weezevent enseña una página en blanco). Al abrir la venta, quitar esa clase y poner
      ventaAbierta = true en web/site/src/data/entradas.ts */
   .venta-pronto .solo-venta, html:not(.venta-pronto) .solo-pronto { display: none; }
+  /* De momento (12-12-2026) con la venta cerrada no se enseñan ni las entradas ni los precios: solo el título
+     «Entradas, muy pronto a la venta». Para volver a enseñarlos, borrar esta línea. */
+  .venta-pronto .entradas .wrap > :not(h2) { display: none; }
+  .venta-pronto .entradas h2 { margin: 0; }
   .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
   .tarifas { list-style: none; margin: 1.6rem 0 3rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
   .tarifas > li { transform: rotate(-1.2deg); transition: transform .2s var(--ease); }
@@ -356,7 +360,7 @@
       </ul>
       <!-- A la sección Entradas: allí se elige entre las tres y cada una lleva a Weezevent -->
       <a class="entrada" href="#entradas">
-        <span class="entrada-texto"><span class="solo-venta">Compra tu entrada</span><span class="solo-pronto">Ver las entradas</span> <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="entrada-texto"><span class="solo-venta">Compra tu entrada</span><span class="solo-pronto">Muy pronto a la venta</span> <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <span class="entrada-talon" aria-hidden="true"><span></span></span>
       </a>
       <section class="siguenos" aria-labelledby="siguenos-titulo">
