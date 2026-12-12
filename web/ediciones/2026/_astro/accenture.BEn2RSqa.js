@@ -1,0 +1,1 @@
+const s={src:"/ediciones/2026/_astro/nextdigital.Enn69ywo.svg"},t={src:"/ediciones/2026/_astro/nttdata.BD4LBv-n.svg"},o={src:"/ediciones/2026/_astro/accenture.CqohW7Is.svg"};export{t as a,o as b,s as n};
