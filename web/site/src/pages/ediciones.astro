@@ -1,0 +1,33 @@
+---
+// Ediciones anteriores: enlaces a las webs archivadas (lista en src/data/ediciones.ts).
+import PaginaTexto from "../layouts/PaginaTexto.astro";
+import { ediciones } from "../data/ediciones";
+import { evento } from "../data/evento";
+---
+<PaginaTexto
+  titulo="Ediciones anteriores"
+  descripcion={`Las webs de las ediciones anteriores de ${evento.nombre}: Lareira Conf 2026 y 2025.`}
+>
+  <p>
+    {evento.nombre} toma el relevo de Lareira Conf. Aquí están las webs de las ediciones anteriores, tal como
+    estaban al terminar cada una.
+  </p>
+  <ul class="ediciones">
+    {ediciones.map((e) => (
+      <li class="panel">
+        <h2>{e.nombre}</h2>
+        <a href={e.href}>Ver la web de {e.nombre}</a>
+      </li>
+    ))}
+  </ul>
+  <p>
+    Son copias archivadas: no se actualizan, sus formularios ya no funcionan y no siempre cumplen los criterios de
+    accesibilidad de esta web (ver la <a href="/accesibilidad/">declaración de accesibilidad</a>).
+  </p>
+</PaginaTexto>
+
+<style>
+  .ediciones { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  .ediciones li { padding: 1.2rem 1.5rem; }
+  .ediciones h2 { margin: 0 0 .4rem; }
+</style>
