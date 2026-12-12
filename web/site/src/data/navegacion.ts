@@ -10,6 +10,9 @@ export const secciones = [
 
 export const enlaceEntradas = { id: "entradas", titulo: "Entradas" } as const;
 
+/** Página con las webs de las ediciones anteriores (en el menú y en el pie). */
+export const enlaceEdiciones = { href: "/ediciones/", titulo: "Ediciones" } as const;
+
 /** Enlace a una sección de la portada que funciona desde cualquier página (FAQ, legales...). */
 export const enlaceSeccion = (id: string) => `/#${id}`;
 
@@ -17,6 +20,7 @@ export const enlaceSeccion = (id: string) => `/#${id}`;
 // es un enlace roto). Cuando se cree la página, poner su ruta, p. ej. "/privacidad/" (con barra final, como las URL que genera Astro).
 export const enlacesPie: { href: string | null; titulo: string }[] = [
   { href: "/faq/", titulo: "FAQS" },
+  { href: "/ediciones/", titulo: "EDICIONES ANTERIORES" },
   { href: "/codigo-de-conducta/", titulo: "CÓDIGO DE CONDUCTA" },
   { href: "/aviso-legal/", titulo: "AVISO LEGAL" },
   { href: "/privacidad/", titulo: "POLÍTICA DE PRIVACIDAD" },

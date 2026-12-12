@@ -1,6 +1,6 @@
 ---
 // Menú desplegable (panel dorado a la derecha). Se abre con la hamburguesa de la cabecera.
-import { secciones, enlaceEntradas, enlaceSeccion } from "../../data/navegacion";
+import { secciones, enlaceEntradas, enlaceEdiciones, enlaceSeccion } from "../../data/navegacion";
 const enlaces = [...secciones, enlaceEntradas];
 ---
 <nav class="menu" id="menu" aria-label="Secciones" inert>
@@ -9,6 +9,7 @@ const enlaces = [...secciones, enlaceEntradas];
   </button>
   <ul>
     {enlaces.map((s) => <li><a href={enlaceSeccion(s.id)}>{s.titulo}</a></li>)}
+    <li><a href={enlaceEdiciones.href}>{enlaceEdiciones.titulo}</a></li>
     <li><button class="menu-theme" type="button" data-tema-boton data-tema-texto>Modo claro</button></li>
   </ul>
 </nav>
