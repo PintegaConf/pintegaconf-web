@@ -137,8 +137,8 @@ jobs:
           # nginx no debe decir su versión ("! grep" no haría fallar el paso con bash -e)
           if grep -qiE '^server: nginx/' <<< "$CABECERAS"; then echo "nginx enseña su versión"; exit 1; fi
           # Ediciones anteriores archivadas, y las redirecciones de /ediciones/
-          grep -q "Lareira" <<< "$(curl -fsS http://localhost:8080/ediciones/2025/)"
-          grep -q "Lareira" <<< "$(curl -fsS http://localhost:8080/ediciones/2026/)"
+          grep -q "Volver a la edición actual" <<< "$(curl -fsS http://localhost:8080/ediciones/2025/)"
+          grep -q "Volver a la edición actual" <<< "$(curl -fsS http://localhost:8080/ediciones/2026/)"
           curl -fsS -o /dev/null http://localhost:8080/ediciones/2026/premios/
           redir() { curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -H "Host: ${3:-localhost}" "http://localhost:8080$1" | grep -qF "$2" || { echo "$1 no redirige a $2"; exit 1; }; }
           redir /ediciones/2027 "301 http://localhost:8080/"
