@@ -9,14 +9,14 @@
 # las PR en borrador (draft) y las de Dependabot no se fusionan solas, para revisarlas antes.
 #
 # Coste: el plan Free de la organización incluye 2.000 minutos/mes en repos privados. La comprobación
-# completa tarda unos 3 minutos y solo se hace si cambia algo de web/site, web/temporal, Docker o este archivo;
+# completa tarda unos 3 minutos y solo se hace si cambia algo de web/site, web/temporal, web/ediciones, Docker o este archivo;
 # en las demás PR solo corren los dos jobs cortos (mirar los archivos y fusionar).
 name: Web
 
 on:
   push:
     branches: [main]
-    paths: ["web/site/**", "web/temporal/**", "web/nginx.conf", "Dockerfile", ".dockerignore", ".github/workflows/web.yml"]
+    paths: ["web/site/**", "web/temporal/**", "web/ediciones/**", "web/nginx.conf", "Dockerfile", ".dockerignore", ".github/workflows/web.yml"]
   # Todas las PR, sin filtro de rutas: la fusión automática tiene que ejecutarse aunque no toquen la web
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
@@ -55,7 +55,7 @@ jobs:
           fi
           # Nombre actual y anterior (si se ha movido) de cada archivo de la PR
           ARCHIVOS=$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[] | .filename, (.previous_filename // empty)')
-          if grep -qE '^(web/site/|web/temporal/|web/nginx\.conf$|Dockerfile$|\.dockerignore$|\.github/workflows/web\.yml$)' <<< "$ARCHIVOS"; then
+          if grep -qE '^(web/site/|web/temporal/|web/ediciones/|web/nginx\.conf$|Dockerfile$|\.dockerignore$|\.github/workflows/web\.yml$)' <<< "$ARCHIVOS"; then
             echo "web=true" >> "$GITHUB_OUTPUT"
           else
             echo "web=false" >> "$GITHUB_OUTPUT"
@@ -136,6 +136,15 @@ jobs:
           done
           # nginx no debe decir su versión ("! grep" no haría fallar el paso con bash -e)
           if grep -qiE '^server: nginx/' <<< "$CABECERAS"; then echo "nginx enseña su versión"; exit 1; fi
+          # Ediciones anteriores archivadas, y las redirecciones de /ediciones/
+          grep -q "Lareira" <<< "$(curl -fsS http://localhost:8080/ediciones/2025/)"
+          grep -q "Lareira" <<< "$(curl -fsS http://localhost:8080/ediciones/2026/)"
+          curl -fsS -o /dev/null http://localhost:8080/ediciones/2026/premios/
+          redir() { curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -H "Host: ${3:-localhost}" "http://localhost:8080$1" | grep -qF "$2" || { echo "$1 no redirige a $2"; exit 1; }; }
+          redir /ediciones/2027 "301 http://localhost:8080/"
+          redir /ediciones/2025 "301 http://localhost:8080/ediciones/2025/"
+          redir /ediciones/ "302 http://localhost:8080/#ediciones"
+          redir /faq "301 https://pintegaconf.es/faq" www.pintegaconf.es
           # Una ruta inexistente da 404 (y también lleva las cabeceras)
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/no-existe)" = 404
 
