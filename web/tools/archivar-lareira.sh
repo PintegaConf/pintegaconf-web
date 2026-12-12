@@ -28,11 +28,38 @@ compilar() { # año commit
   rm -rf "$RAIZ/web/ediciones/$1"
   mkdir -p "$RAIZ/web/ediciones"
   cp -R "$dir/dist" "$RAIZ/web/ediciones/$1"
+  boton_volver "$RAIZ/web/ediciones/$1"
   # Ninguna ruta de la raíz sin el prefijo de su edición (enlaces, imágenes, CSS)
   if grep -rEoh '(href|src|action)="?/[^/ >"][^ >"]*|url\(["'"'"']?/[^/][^)]*' "$RAIZ/web/ediciones/$1" \
       --include='*.html' --include='*.css' | grep -v "/ediciones/"; then
     echo "Quedan rutas sin el prefijo /ediciones/$1 (arriba)"; exit 1
   fi
+}
+
+# Barra «Volver a la edición actual» arriba del todo en cada página archivada: primer enlace del
+# teclado, lleva a la portada de pintegaconf.es. Estilos propios (prefijo pc-) para no chocar con
+# los de la web archivada.
+boton_volver() {
+  python3 - "$1" <<'EOF'
+import pathlib, re, sys
+# Barra fija de 40 px: el contenido baja 40 px y las cabeceras fijas de cada web (2025: header.header;
+# 2026: .venue-bar y .main-header) se desplazan lo mismo para que la barra no las tape.
+BARRA = ('<style>.pc-volver{position:fixed;top:0;left:0;right:0;z-index:999;box-sizing:border-box;height:40px;'
+         'margin:0;padding:0 1rem;display:flex;align-items:center;justify-content:center;'
+         'background:#FDC330;color:#1C1C1B;font:700 16px/1.2 system-ui,sans-serif;'
+         'text-decoration:none;letter-spacing:normal;text-transform:none}'
+         '.pc-volver:hover{text-decoration:underline}'
+         '.pc-volver:focus-visible{outline:3px solid #1C1C1B;outline-offset:-5px}'
+         '@media (forced-colors:active){.pc-volver{border-bottom:2px solid CanvasText}}'
+         'body{margin-top:40px!important}'
+         'header.header,.venue-bar,.main-header{translate:0 40px}</style>'
+         '<a class="pc-volver" href="/" lang="es">← Volver a la edición actual</a>')
+for f in pathlib.Path(sys.argv[1]).rglob("*.html"):
+    s = f.read_text()
+    s, n = re.subn(r"(<body[^>]*>)", lambda m: m.group(1) + BARRA, s, count=1)
+    assert n == 1, f"{f}: sin <body>"
+    f.write_text(s)
+EOF
 }
 
 parchear_2025() {
