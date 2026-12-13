@@ -20,6 +20,8 @@ export interface Logo {
   src: ImageMetadata;
   alt: string;
   url?: string;
+  /** Patrocinador firmado que aún no se ha anunciado: no sale en la web hasta quitarle esto (Patrocinadores.astro). */
+  oculto?: boolean;
 }
 
 export interface Nivel {
@@ -36,17 +38,19 @@ export interface Nivel {
 // Solo se ven los niveles con logos y solo sus logos, sin huecos vacíos (Patrocinadores.astro).
 // Para añadir un patrocinador: guardar su logo en src/assets/patrocinadores/, importarlo y
 // añadirlo a `logos`, p. ej. { src: miLogo, alt: "Empresa S.L.", url: "https://empresa.com" }.
+// Los patrocinadores se anuncian de uno en uno, por sorpresa (decisión de Matías, 13-12-2026): de momento todos llevan
+// `oculto: true`. Para anunciar uno, quitarle `oculto: true` (una rama y una PR por patrocinador).
 export const niveles: Nivel[] = [
   { id: "dragon", nombre: "Dragón", rango: "Patrocinio principal · exclusivo", medallon: dragon, logos: [] },
   { id: "basilisco", nombre: "Basilisco", rango: "Patrocinio oro", medallon: basilisco, logos: [
-    { src: raiola, alt: "Raiola Networks", url: "https://raiolanetworks.com/" },
+    { src: raiola, alt: "Raiola Networks", url: "https://raiolanetworks.com/", oculto: true },
     // Denodo: aún no ha firmado (1-11-2026). Cuando firme, descomentar esta línea y su import de arriba.
     // { src: denodo, alt: "Denodo", url: "https://www.denodo.com/" },
-    { src: nextDigital, alt: "Next Digital", url: "https://www.nextdigital.es/" },
-    { src: allenta, alt: "Allenta", url: "https://allenta.com/" },
+    { src: nextDigital, alt: "Next Digital", url: "https://www.nextdigital.es/", oculto: true },
+    { src: allenta, alt: "Allenta", url: "https://allenta.com/", oculto: true },
   ] },
   { id: "triton", nombre: "Tritón", rango: "Patrocinio plata", medallon: triton, logos: [
-    { src: teimas, alt: "Teimas", url: "https://www.teimas.com/" },
+    { src: teimas, alt: "Teimas", url: "https://www.teimas.com/", oculto: true },
   ] },
   { id: "ajolote", nombre: "Ajolote", rango: "Patrocinio bronce", medallon: ajolote, logos: [] },
 ];
