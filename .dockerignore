@@ -1,7 +1,13 @@
-# Lista blanca: a la imagen solo llega lo que se sirve. Así, quien construya desde su carpeta del
-# proyecto nunca mete contracts/, dossiers/, marca_and_rrss/... (que solo están en local).
+# Lista blanca: a la imagen solo llega lo que se compila o se sirve. Así, quien construya desde su
+# carpeta del proyecto nunca mete contracts/, dossiers/, marca_and_rrss/... (que solo están en local).
 *
 !web/nginx.conf
-!web/temporal/
+!web/site/
 !web/ediciones/
+# Lo que se genera en local (se instala y compila dentro de la imagen)
+web/site/node_modules/
+web/site/dist/
+web/site/.astro/
+web/site/.playwright-cli/
+web/site/.impeccable/
 **/.DS_Store
