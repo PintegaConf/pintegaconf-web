@@ -5,6 +5,7 @@ import SelectorEntradas from "../entradas/SelectorEntradas.astro";
 import PaseWallet from "../entradas/PaseWallet.astro";
 import TicketClasico from "../entradas/TicketClasico.astro";
 import ComoComprar from "../entradas/ComoComprar.astro";
+import { ventaAbierta } from "../../data/entradas";
 
 // Vista previa de la entrada: "wallet" (pase estilo Apple Wallet), "clasico" (ticket mostaza original) o "ninguna"
 // (actual: Matías la quitó el 1-11-2026 porque sobraba).
@@ -12,13 +13,16 @@ const DISENO_ENTRADA = "ninguna" as "wallet" | "clasico" | "ninguna";   // «as�
 ---
 <section id="entradas">
   <div class="wrap">
-    <h2 class="sec-title">ENTRADAS</h2>
-    <SelectorEntradas />
-    <div class:list={["tickets", { sola: DISENO_ENTRADA === "ninguna" }]}>
-      {DISENO_ENTRADA === "wallet" && <PaseWallet />}
-      {DISENO_ENTRADA === "clasico" && <TicketClasico />}
-      <ComoComprar />
-    </div>
+    <!-- Con la venta cerrada, solo el aviso: ni tarjetas ni precios (igual que la web temporal) -->
+    <h2 class="sec-title">{ventaAbierta ? "ENTRADAS" : "ENTRADAS, MUY PRONTO A LA VENTA"}</h2>
+    {ventaAbierta && (<>
+      <SelectorEntradas />
+      <div class:list={["tickets", { sola: DISENO_ENTRADA === "ninguna" }]}>
+        {DISENO_ENTRADA === "wallet" && <PaseWallet />}
+        {DISENO_ENTRADA === "clasico" && <TicketClasico />}
+        <ComoComprar />
+      </div>
+    </>)}
   </div>
 </section>
 
