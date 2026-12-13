@@ -20,8 +20,8 @@ import disenarte from "../assets/colaboradores/disenarte.svg";
 // GDG Coruña: su logo oficial (solo la torre; el vertical con el nombre no se leía en el hueco), pasado por Matías.
 import sysarmy from "../assets/comunidades/sysarmy-galicia.svg";
 import gdg from "../assets/comunidades/gdg-coruna.png";
-// Python Coruña: su logotipo horizontal oficial (github.com/pythoncoruna/pythoncoruna.github.io,
-// static/img/logotipo_python_coruna.svg; revisado: solo trazados, sin scripts ni enlaces externos).
+// Python Coruña: su logo oficial sin letras (github.com/pythoncoruna/pythoncoruna.github.io, static/img/logo_python_coruna.svg;
+// revisado: solo trazados, sin scripts ni enlaces externos) con el viewBox recortado a su contenido con 5 de margen.
 import python from "../assets/comunidades/python-coruna.svg";
 
 export interface Logo {
