@@ -218,7 +218,7 @@ const miembros = equipo.map((m, indice) => {
     .formation::after { height: 45%; }
     .pausa-orbe { right: 50%; transform: translateX(50%); bottom: calc(var(--fundido) + .75rem); }
     .formation-inner {
-      display: flex; width: auto; max-width: none; overflow-x: auto; scroll-snap-type: x mandatory;
+      display: flex; width: auto; max-width: none; overflow: auto hidden; scroll-snap-type: x mandatory;   /* hidden en vertical: si no, sobra lo que asoma (las bios ocultas bajan 6px) y la caja se queda con el deslizamiento hacia abajo */
       -webkit-overflow-scrolling: touch; scrollbar-width: none;
       margin: 0 -1.5rem; padding: 2.5rem 1.5rem 0;
       position: relative;   /* referencia de offsetLeft para las flechas */
