@@ -72,7 +72,7 @@ Cómo se mitigan los contras de Astro:
 
 ## Mejoras propuestas (siguientes pasos)
 
-1. ~~Páginas de FAQ, aviso legal, privacidad y cookies~~ **Hechas** (las legales, como BORRADOR hasta tener los datos del titular en `site/src/data/legal.ts` y una revisión legal). Además: sitemap (`@astrojs/sitemap`) y aviso de privacidad junto al formulario de compra.
+1. ~~Páginas de FAQ, aviso legal, privacidad y cookies~~ **Hechas** (las legales, con los datos del titular en `site/src/data/legal.ts`; revisadas por el equipo el 14-12-2026). Además: sitemap (`@astrojs/sitemap`) y aviso de privacidad junto al formulario de compra.
 2. **Venta de entradas con Weezevent:** ver `claude/docs/entradas-weezevent.md`.
 3. ~~Accesibilidad~~ **Hecho (sep 2026):** WCAG 2.2 AA en autoevaluación, con auditoría automática en la CI (`npm run a11y`), declaración de accesibilidad y página de seguridad. **Pendiente:** probar con lectores de pantalla reales (VoiceOver, NVDA, TalkBack). Plan inicial:
    - enlace "saltar al contenido";
@@ -81,7 +81,7 @@ Cómo se mitigan los contras de Astro:
    - probar con VoiceOver en iPhone y Mac.
 4. ~~Integración continua~~ **Hecho:** workflow `.github/workflows/web.yml` (tipos, build y `npm audit` en cada cambio de `web/site`) y **Dependabot** (`.github/dependabot.yml`), más alertas y correcciones automáticas de seguridad activadas en el repositorio.
 5. **Web temporal** como segunda página del proyecto Astro (hoy está suelta en `web/temporal/`), para compartir cabecera, fuentes y CSP. (Ya tiene sus fuentes autoalojadas y su propia CSP, oct 2026.)
-6. **Traducciones al inglés y al gallego** (el español sigue siendo el idioma por defecto). Plan:
+6. **Traducciones al inglés y al gallego** (pendiente) (el español sigue siendo el idioma por defecto). Plan:
    - **Rutas:** usar el enrutado de idiomas que Astro trae de serie (`i18n` en `astro.config.mjs`, `locales: ["es", "en", "gl"]`, `defaultLocale: "es"`). Así el español sigue en `/` y los otros idiomas van en `/en/` y `/gl/`. No hace falta ninguna integración.
    - **Textos:** sacar los que hoy están escritos dentro de los componentes a diccionarios por idioma (p. ej. `src/i18n/{es,en,gl}.ts`), junto con los textos de `src/data/`, y un selector de idioma en la cabecera y el menú.
    - **SEO:** `<html lang>` según el idioma, etiquetas `hreflang` entre versiones y la opción `i18n` de `@astrojs/sitemap`.
