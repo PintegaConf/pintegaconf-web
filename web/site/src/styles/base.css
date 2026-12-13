@@ -90,6 +90,28 @@ main:focus { outline: none; box-shadow: none; }
   .logo-slot:hover img { filter: none; opacity: 1; }
 }
 .logo-slot:has(img) { border-style: solid; border-color: var(--line); }
+/* Sin ratón (móvil, tablet) no hay hover: cada logo recupera su color mientras pasa por el centro de la pantalla
+   al bajar (scroll-driven, sin JS; solo se mueve con el scroll del visitante). Sin soporte, se queda en silueta. */
+@media (hover: none) {
+  @supports (animation-timeline: view()) {
+    .logo-slot img { --filtro: var(--logo-filter); animation: logo-centro linear both; animation-timeline: view(); }
+    .logo-slot img.gris { --filtro: var(--logo-filter-gris); }
+  }
+}
+@keyframes logo-centro {
+  0%, 35% { filter: var(--filtro); opacity: .85; }
+  45%, 55% { filter: none; opacity: 1; }
+  65%, 100% { filter: var(--filtro); opacity: .85; }
+}
+/* Con reducir movimiento, el cambio de color va de golpe, sin fundido */
+@keyframes logo-centro-seco {
+  0%, 39.99% { filter: var(--filtro); opacity: .85; }
+  40%, 60% { filter: none; opacity: 1; }
+  60.01%, 100% { filter: var(--filtro); opacity: .85; }
+}
+@media (hover: none) and (prefers-reduced-motion: reduce) {
+  .logo-slot img { animation-name: logo-centro-seco; }
+}
 
 @media (max-width: 1240px) {
   .logos { grid-template-columns: repeat(3, minmax(0, 315px)); gap: 2rem; }
