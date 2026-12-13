@@ -1,5 +1,6 @@
 ---
 // Un hueco de la rejilla de logos: el logo real (enlazado si tiene web) o el texto "Tu logo aquí".
+// Si el logo tiene versión para tema oscuro (srcOscuro), van las dos y el CSS enseña la del tema activo.
 // El enlace lleva su nombre en aria-label, con el aviso de que abre otra pestaña (no se ve en el logo).
 // Los huecos vacíos son aria-hidden: el lector de pantalla no los lee uno a uno (serían 19 "Tu logo
 // aquí" seguidos); en su lugar, cada sección dice cuántos huecos libres quedan (texto .sr-only).
@@ -15,10 +16,10 @@ const { logo, texto } = Astro.props;
 {logo ? (
   logo.url ? (
     <a class="logo-slot" href={logo.url} target="_blank" rel="noopener noreferrer" aria-label={`${logo.alt} (se abre en otra pestaña)`}>
-      <Image src={logo.src} alt={logo.alt} width={300} class:list={{ gris: logo.gris }} />
+      <Image src={logo.src} alt={logo.alt} width={300} class:list={{ gris: logo.gris, "tema-claro": logo.srcOscuro }} />{logo.srcOscuro && <Image src={logo.srcOscuro} alt={logo.alt} width={300} class:list={{ gris: logo.gris, "tema-oscuro": true }} />}
     </a>
   ) : (
-    <div class="logo-slot"><Image src={logo.src} alt={logo.alt} width={300} class:list={{ gris: logo.gris }} /></div>
+    <div class="logo-slot"><Image src={logo.src} alt={logo.alt} width={300} class:list={{ gris: logo.gris, "tema-claro": logo.srcOscuro }} />{logo.srcOscuro && <Image src={logo.srcOscuro} alt={logo.alt} width={300} class:list={{ gris: logo.gris, "tema-oscuro": true }} />}</div>
   )
 ) : (
   <div class="logo-slot" aria-hidden="true">{texto}</div>

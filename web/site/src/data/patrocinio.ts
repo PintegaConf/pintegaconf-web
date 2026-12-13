@@ -17,9 +17,11 @@ import allenta from "../assets/patrocinadores/allenta.svg";
 import disenarte from "../assets/colaboradores/disenarte.svg";
 // Comunidades: Sysarmy Galicia, el SVG de la web de Lareira Conf (src/img/crew/sysarmy.svg; revisado: sin scripts ni
 // enlaces externos, solo PNG incrustados) con el viewBox recortado al mapa con 5 de margen (traía mucho aire alrededor).
-// GDG Coruña: su logo oficial (solo la torre; el vertical con el nombre no se leía en el hueco), pasado por Matías.
+// GDG Coruña: su logo oficial apaisado (torre y nombre al lado), pasado por Matías: con letras negras para el tema
+// claro y con letras blancas para el oscuro (en color, el texto negro no se veía sobre el fondo oscuro).
 import sysarmy from "../assets/comunidades/sysarmy-galicia.svg";
 import gdg from "../assets/comunidades/gdg-coruna.png";
+import gdgOscuro from "../assets/comunidades/gdg-coruna-oscuro.png";
 // Python Coruña: su logo oficial sin letras (github.com/pythoncoruna/pythoncoruna.github.io, static/img/logo_python_coruna.svg;
 // revisado: solo trazados, sin scripts ni enlaces externos) con el viewBox recortado a su contenido con 5 de margen.
 import python from "../assets/comunidades/python-coruna.svg";
@@ -32,6 +34,8 @@ export interface Logo {
   oculto?: boolean;
   /** Logo con letras dentro de una mancha: en reposo va en gris (y en oscuro invertido) en vez de en silueta. */
   gris?: boolean;
+  /** Versión del logo para el tema oscuro (p. ej. con letras blancas); en claro se usa `src`. */
+  srcOscuro?: ImageMetadata;
 }
 
 export interface Nivel {
@@ -71,6 +75,6 @@ export const colaboradores: Logo[] = [
 ];
 export const comunidades: Logo[] = [
   { src: sysarmy, alt: "Sysarmy Galicia", url: "https://sysarmy.galicia.dev/", gris: true },
-  { src: gdg, alt: "GDG Coruña", url: "https://linktr.ee/gdgacoruna" },
+  { src: gdg, srcOscuro: gdgOscuro, alt: "GDG Coruña", url: "https://linktr.ee/gdgacoruna" },
   { src: python, alt: "Python Coruña", url: "https://pythoncoruna.github.io/" },
 ];
