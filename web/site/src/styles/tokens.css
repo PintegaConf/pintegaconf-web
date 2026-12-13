@@ -39,6 +39,8 @@
   --line: rgba(255, 255, 255, .08);
   --logo-filter: brightness(0) invert(1);   /* logos de patrocinadores en blanco */
   --logo-filter-gris: grayscale(1) brightness(1.8) invert(1);   /* logos con letras dentro (Logo.gris): fondo claro, letras oscuras */
+  --ver-logo-oscuro: block;   /* logos con versión por tema (Logo.srcOscuro): cuál se ve */
+  --ver-logo-claro: none;
   --huella: rgba(253, 195, 48, .16);        /* rastro de la píntega (decorativo, components/Rastro.astro) */
   --brasa: #FDC330;                          /* pisada nueva del rastro, chispas y destello de los paneles */
   --brasa-halo: rgba(255, 140, 20, .75);
@@ -80,6 +82,8 @@
     --line: rgba(7, 54, 66, .14);
     --logo-filter: brightness(0);
     --logo-filter-gris: grayscale(1) brightness(1.8);
+    --ver-logo-oscuro: none;
+    --ver-logo-claro: block;
     --huella: rgba(28, 28, 27, .14);
     --brasa: #cb4b16;              /* naranja de Solarized: el dorado no brilla sobre el fondo claro */
     --brasa-halo: rgba(203, 75, 22, .45);
@@ -109,6 +113,8 @@
   --line: rgba(7, 54, 66, .14);
   --logo-filter: brightness(0);
   --logo-filter-gris: grayscale(1) brightness(1.8);
+  --ver-logo-oscuro: none;
+  --ver-logo-claro: block;
   --huella: rgba(28, 28, 27, .14);
   --brasa: #cb4b16;
   --brasa-halo: rgba(203, 75, 22, .45);
