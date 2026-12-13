@@ -25,6 +25,9 @@ import gdgOscuro from "../assets/comunidades/gdg-coruna-oscuro.png";
 // Python Coruña: su logo oficial sin letras (github.com/pythoncoruna/pythoncoruna.github.io, static/img/logo_python_coruna.svg;
 // revisado: solo trazados, sin scripts ni enlaces externos) con el viewBox recortado a su contenido con 5 de margen.
 import python from "../assets/comunidades/python-coruna.svg";
+// AWS User Group Galicia: su logo (hexágono oscuro con el pulpo y el nombre), pasado por Matías. En silueta sería un
+// hexágono macizo: va con `gris` para que se vean el pulpo y las letras. Enlace a su página en awscommunity.es (lo pasó Matías).
+import aws from "../assets/comunidades/aws-galicia.png";
 
 export interface Logo {
   src: ImageMetadata;
@@ -77,4 +80,5 @@ export const comunidades: Logo[] = [
   { src: sysarmy, alt: "Sysarmy Galicia", url: "https://sysarmy.galicia.dev/", gris: true },
   { src: gdg, srcOscuro: gdgOscuro, alt: "GDG Coruña", url: "https://linktr.ee/gdgacoruna" },
   { src: python, alt: "Python Coruña", url: "https://pythoncoruna.github.io/" },
+  { src: aws, alt: "AWS User Group Galicia", url: "https://awscommunity.es/user-groups/galicia/", gris: true },
 ];
