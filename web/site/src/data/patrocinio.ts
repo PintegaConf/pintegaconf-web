@@ -17,7 +17,9 @@ import allenta from "../assets/patrocinadores/allenta.svg";
 import disenarte from "../assets/colaboradores/disenarte.svg";
 // Comunidades: Sysarmy Galicia, el SVG de la web de Lareira Conf (src/img/crew/sysarmy.svg; revisado: sin scripts ni
 // enlaces externos, solo PNG incrustados) con el viewBox recortado al mapa con 5 de margen (traía mucho aire alrededor).
+// GDG Coruña: su logo oficial (solo la torre; el vertical con el nombre no se leía en el hueco), pasado por Matías.
 import sysarmy from "../assets/comunidades/sysarmy-galicia.svg";
+import gdg from "../assets/comunidades/gdg-coruna.png";
 
 export interface Logo {
   src: ImageMetadata;
@@ -66,4 +68,5 @@ export const colaboradores: Logo[] = [
 ];
 export const comunidades: Logo[] = [
   { src: sysarmy, alt: "Sysarmy Galicia", url: "https://sysarmy.galicia.dev/", gris: true },
+  { src: gdg, alt: "GDG Coruña", url: "https://linktr.ee/gdgacoruna" },
 ];
