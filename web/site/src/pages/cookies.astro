@@ -3,10 +3,10 @@
 // preferencia de tema si el visitante pulsa el botón (almacenamiento técnico, sin consentimiento).
 // Si algún día se añade analítica, hay que actualizar esta página y poner un banner con opción de rechazar.
 import PaginaTexto from "../layouts/PaginaTexto.astro";
-import { ACTUALIZADO, datosLegalesCompletos } from "../data/legal";
+import { ACTUALIZADO } from "../data/legal";
 import { evento } from "../data/evento";
 ---
-<PaginaTexto titulo="Política de cookies" descripcion={`La web de ${evento.nombre} no usa cookies. Qué guarda en tu navegador y por qué.`} actualizado={ACTUALIZADO} borrador={!datosLegalesCompletos}>
+<PaginaTexto titulo="Política de cookies" descripcion={`La web de ${evento.nombre} no usa cookies. Qué guarda en tu navegador y por qué.`} actualizado={ACTUALIZADO}>
   <h2>Esta web no usa cookies</h2>
   <p>
     No usamos cookies propias ni de terceros: ni de analítica, ni de publicidad, ni de redes sociales. Por eso no verás ningún banner
