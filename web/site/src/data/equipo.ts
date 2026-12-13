@@ -51,16 +51,6 @@ export interface Miembro {
   redes?: { nombre: NombreRed; url: string }[];
 }
 
-// PROVISIONAL (1-11-2026): texto de relleno para quien aún no ha pasado su descripción y sus redes (Carlos).
-// Quitar antes de publicar la web completa (ver «Pendiente» en claude/CLAUDE.md).
-const RELLENO = {
-  bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.",
-  redes: [
-    { nombre: "LinkedIn", url: "https://www.linkedin.com/" },
-    { nombre: "GitHub", url: "https://github.com/" },
-  ],
-} satisfies Pick<Miembro, "bio" | "redes">;
-
 // Para añadir las ilustraciones de alguien: procesarlas con web/tools/procesar-equipo.py,
 // importarlas aquí arriba y ponerlas en su `ilustracion`.
 const ilustraciones = {
@@ -135,5 +125,12 @@ export const equipo: Miembro[] = [
     bio: "Se deja liar para estas cosas y ayuda siempre que se necesite. Le gusta el rol así que adaptarse al papel de organizador no le cuesta nada.",
     redes: [{ nombre: "LinkedIn", url: "https://www.linkedin.com/in/daniel-isasi-pi%C3%B1eiro/" }],
   },
-  { nombre: "Carlos", rol: "Organización", fila: "delante", ilustracion: ilustraciones.carlos, ...RELLENO },
+  {
+    nombre: "Carlos",
+    rol: "Desarrollador Front-End",
+    fila: "delante",
+    ilustracion: ilustraciones.carlos,
+    bio: "Le definimos como juguetón, risueño y un poco Border Collie. Busca nuevas experiencias para siempre divertirse y conocer más personas y comunidades dentro del sector IT.",
+    redes: [{ nombre: "LinkedIn", url: "https://www.linkedin.com/in/carlos-santillana-garabana-526b501a1/" }],
+  },
 ];
