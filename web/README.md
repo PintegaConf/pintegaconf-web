@@ -14,7 +14,7 @@ web/
   site/          ← LA WEB (v2, Astro). Código fuente: se edita aquí. Guía práctica en site/README.md
   web_assets/    ← material original de diseño (ilustraciones, medallones, orbes). No se sirve tal cual.
   tools/         ← herramientas: procesar-equipo.py (prepara las ilustraciones del equipo)
-  temporal/      ← web provisional "en obras" (un solo HTML + assets/): es la que se publica ahora
+  temporal/      ← web provisional "en obras" (un solo HTML + assets/): se publicó hasta el 14-12-2026; ahora se publica web/site
   nginx.conf     ← configuración de nginx de la imagen Docker (Dockerfile en la raíz del repositorio)
   backup/        ← copia de la v1 (archivo único) y de la web temporal, tal como estaban. Referencia; no se toca.
 ```
@@ -66,7 +66,7 @@ Cómo se mitigan los contras de Astro:
 
 - **Formulario de compra:** ya no hay (PR #26). Los datos de quien compra los recoge Weezevent por nuestra cuenta (ver la política de privacidad).
 - **Pago:** en la tienda de Weezevent, enlazada desde el selector de entradas de la web (sin iframe ni scripts suyos, así la CSP no cambia y la tarjeta nunca pasa por nuestra web). Antes estaba previsto Stripe Checkout; se descartó el 30-10-2026.
-- **Hosting:** se despliega con el `Dockerfile` de la raíz (nginx con las cabeceras de `public/_headers` traducidas en `web/nginx.conf`); de momento solo la web temporal. Si se cambia una cabecera, cambiarla en los dos sitios. HSTS activado (el dominio tendrá HTTPS).
+- **Hosting:** se despliega con el `Dockerfile` de la raíz (nginx con las cabeceras de `public/_headers` traducidas en `web/nginx.conf`); desde el 14-12-2026, la web completa (compilada dentro de la imagen). Si se cambia una cabecera, cambiarla en los dos sitios. HSTS activado (el dominio tendrá HTTPS).
 - **Email en claro** (`mailto:info@…`): los bots lo recogen para spam. Es aceptable para una conferencia; la alternativa sería un formulario de contacto.
 - **Analítica:** ahora no hay ninguna, así que no hace falta banner de cookies. Si se añade, que sea sin cookies (Plausible, Umami autoalojado…) o habrá que poner banner con opción de rechazar.
 
