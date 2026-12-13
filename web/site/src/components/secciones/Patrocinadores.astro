@@ -8,12 +8,15 @@ import { niveles } from "../../data/patrocinio";
 import { evento } from "../../data/evento";
 import LogoHueco from "../LogoHueco.astro";
 
-const conLogos = niveles.filter((n) => n.logos.length);
+// Los `oculto` (firmados pero sin anunciar) no salen; si no queda ninguno, solo se ve la llamada a patrocinar.
+const conLogos = niveles
+  .map((n) => ({ ...n, logos: n.logos.filter((l) => !l.oculto) }))
+  .filter((n) => n.logos.length);
 ---
 <section id="patrocinadores">
   <div class="wrap">
     <h2 class="sec-title">PATROCINADORES</h2>
-    <div class="tiers">
+    {conLogos.length > 0 && <div class="tiers">
       {conLogos.map((n) => (
         <article class="tier panel" data-nivel={n.id}>
           <Image class="medal" src={n.medallon} alt="" width={420} widths={[210, 420]} sizes="210px" />
@@ -24,7 +27,7 @@ const conLogos = niveles.filter((n) => n.logos.length);
           </div>
         </article>
       ))}
-    </div>
+    </div>}
     <div class="sponsor-cta">
       <p>¿Quieres que tu empresa impulse la comunidad tech?</p>
       <a class="btn btn-gold" href={evento.dossierPatrocinio}>Patrocina Píntega Conf</a>
