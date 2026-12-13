@@ -114,7 +114,7 @@ export const equipo: Miembro[] = [
     rol: "Desarrolladora Full-Stack",
     fila: "delante",
     ilustracion: ilustraciones.tiziana,
-    bio: "Le gusta el caos, pero solo para ponerle orden. Guarda lo importante y no lo suelta: organiza el campamento sin hacer ruido, sostiene lo que se cae y se queda cuando algo se rompe. Mientras otros se agobian, ella ya está buscando la salida, y casi siempre la encuentra. Viene de los rincones más oscuros del código, pero lleva su propia luz.",
+    bio: "Organiza el campamento sin hacer ruido y aparece cuando algo se rompe. Viene del lado oscuro del backend, pero no le asusta ningún fregado. Si algo brilla de más, probablemente sea culpa suya.",
     redes: [{ nombre: "LinkedIn", url: "https://www.linkedin.com/in/tizianaamica/" }],
   },
   {
