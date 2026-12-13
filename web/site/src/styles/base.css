@@ -79,13 +79,16 @@ main:focus { outline: none; box-shadow: none; }
   color: var(--slot-text); font-family: var(--f-sans); font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
   transition: border-color .25s, background .25s;
 }
-.logo-slot:hover { border-color: var(--gold); background: linear-gradient(rgba(253, 195, 48, .05), rgba(253, 195, 48, .05)) var(--slot-fondo, var(--bg)); }
 .panel { --slot-fondo: transparent; }
 /* Los logos reales se ven en blanco (oscuro) o negro (claro) y recuperan su color al pasar el ratón */
 .logo-slot img { max-width: 78%; max-height: 66%; object-fit: contain; filter: var(--logo-filter); opacity: .85; transition: filter .3s, opacity .3s; }
 /* Logos con letras dentro de una mancha (Sysarmy): en blanco o negro solo quedaría la silueta; en gris se leen */
 .logo-slot img.gris { filter: var(--logo-filter-gris); max-height: 86%; }
-.logo-slot:hover img { filter: none; opacity: 1; }
+/* Solo con ratón: en táctil, iOS deja el :hover «pegado» en el último logo tocado (en color al volver de su web) */
+@media (hover: hover) {
+  .logo-slot:hover { border-color: var(--gold); background: linear-gradient(rgba(253, 195, 48, .05), rgba(253, 195, 48, .05)) var(--slot-fondo, var(--bg)); }
+  .logo-slot:hover img { filter: none; opacity: 1; }
+}
 .logo-slot:has(img) { border-style: solid; border-color: var(--line); }
 
 @media (max-width: 1240px) {
