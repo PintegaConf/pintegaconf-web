@@ -126,8 +126,14 @@ jobs:
       - name: Comprobar la página, los archivos y las cabeceras
         run: |
           grep -q "Píntega Conf" <<< "$(curl -fsS http://localhost:8080/)"
-          curl -fsS -o /dev/null http://localhost:8080/assets/fonts/arima.woff2
-          curl -fsS -o /dev/null http://localhost:8080/assets/pausa.js
+          # La web completa (Astro): los CSS y JS de la portada y las fuentes autoalojadas existen
+          INICIO=$(curl -fsS http://localhost:8080/)
+          for f in $(grep -oE '/_astro/[^"]+\.(css|js)' <<< "$INICIO" | sort -u); do curl -fsS -o /dev/null "http://localhost:8080$f"; done
+          FUENTE=$(grep -oE '/_astro/fonts/[^")]+\.woff2' <<< "$INICIO" | head -1)
+          test -n "$FUENTE"
+          curl -fsS -o /dev/null "http://localhost:8080$FUENTE"
+          for p in faq codigo-de-conducta privacidad cookies accesibilidad seguridad; do curl -fsS -o /dev/null "http://localhost:8080/$p/"; done
+          curl -fsS -o /dev/null http://localhost:8080/sitemap-index.xml
           grep -q "Asociación Sysarmy Galicia" <<< "$(curl -fsS http://localhost:8080/aviso-legal/)"
           CABECERAS=$(curl -fsSI http://localhost:8080/)
           echo "$CABECERAS"
@@ -136,14 +142,14 @@ jobs:
           done
           # nginx no debe decir su versión ("! grep" no haría fallar el paso con bash -e)
           if grep -qiE '^server: nginx/' <<< "$CABECERAS"; then echo "nginx enseña su versión"; exit 1; fi
-          # Ediciones anteriores archivadas, y las redirecciones de /ediciones/
+          # Ediciones anteriores: la página /ediciones/, las webs archivadas y las redirecciones
           grep -q "Volver a la edición actual" <<< "$(curl -fsS http://localhost:8080/ediciones/2025/)"
           grep -q "Volver a la edición actual" <<< "$(curl -fsS http://localhost:8080/ediciones/2026/)"
           curl -fsS -o /dev/null http://localhost:8080/ediciones/2026/premios/
           redir() { curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -H "Host: ${3:-localhost}" "http://localhost:8080$1" | grep -qF "$2" || { echo "$1 no redirige a $2"; exit 1; }; }
           redir /ediciones/2027 "301 http://localhost:8080/"
           redir /ediciones/2025 "301 http://localhost:8080/ediciones/2025/"
-          redir /ediciones/ "302 http://localhost:8080/#ediciones"
+          grep -q "Lareira Conf 2025" <<< "$(curl -fsS http://localhost:8080/ediciones/)"
           redir /faq "301 https://pintegaconf.es/faq" www.pintegaconf.es
           # Una ruta inexistente da 404 (y también lleva las cabeceras)
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/no-existe)" = 404
