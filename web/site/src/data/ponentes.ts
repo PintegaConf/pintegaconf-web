@@ -18,4 +18,4 @@ export interface Ponente {
 // Line-up en el orden en que se muestra. Los huecos que falten hasta HUECOS_PONENTES salen como siluetas
 // con el «?» dorado que abren la ventana «¿Quieres ser tú?».
 export const ponentes: Ponente[] = [];
-export const HUECOS_PONENTES = 6;
+export const HUECOS_PONENTES = 12;
