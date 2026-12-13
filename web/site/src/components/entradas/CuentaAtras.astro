@@ -1,0 +1,47 @@
+---
+// Cuenta atrás hasta que abre la venta (aperturaVenta en data/entradas.ts); solo sale con la venta cerrada. Sin JS, solo
+// la fecha. Cambia cada segundo en paralelo al resto de la página, así que lleva botón de pausa (WCAG 2.2.2). role="timer"
+// no anuncia cada cambio a los lectores de pantalla. Al llegar a cero pide recargar: la venta se abre con un despliegue.
+// Es la misma que la de la web temporal (assets/cuenta-atras.js): si cambia una, cambiar la otra.
+import { aperturaVenta } from "../../data/entradas";
+
+const d = new Date(aperturaVenta);
+const madrid = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("es", { timeZone: "Europe/Madrid", ...o }).format(d);
+const cuando = `${madrid({ weekday: "long", day: "numeric", month: "long" }).replace(",", "")} a las ${madrid({ hour: "2-digit", minute: "2-digit" })}`;
+---
+<div class="cuenta-atras" data-hasta={aperturaVenta}>
+  <p class="cuenta-fecha">A la venta el <time datetime={aperturaVenta}>{cuando}</time></p>
+  <p class="cuenta-reloj" role="timer" hidden>
+    <span class="unidad"><span class="n" data-u="h">00</span> <span class="etq">horas</span></span>
+    <span class="unidad"><span class="n" data-u="m">00</span> <span class="etq">minutos</span></span>
+    <span class="unidad"><span class="n" data-u="s">00</span> <span class="etq">segundos</span></span>
+  </p>
+  <button type="button" class="cuenta-pausa" hidden>Pausar cuenta atrás</button>
+</div>
+
+<script>
+  import "../../scripts/entradas/cuenta-atras";
+</script>
+
+<style>
+  .cuenta-atras { display: flex; flex-direction: column; align-items: center; gap: 1.4rem; margin: -1.5rem 0 5rem; text-align: center; }
+  .cuenta-fecha { margin: 0; font: 600 18px/1.4 var(--f-sans); color: var(--text); }
+  .cuenta-reloj { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; font: 600 18px/1.4 var(--f-sans); color: var(--text); }
+  .cuenta-reloj[hidden] { display: none; }
+  .unidad { display: grid; justify-items: center; gap: .3rem; min-width: 110px; padding: 1rem .8rem; border: 1px solid var(--gold); background: var(--form-bg); }
+  .n { font: 700 56px/1 var(--f-head); color: var(--accent-text); font-variant-numeric: tabular-nums; }
+  .etq { font: 700 12px/1.3 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); }
+  .cuenta-pausa {
+    min-height: 36px; padding: .35rem .9rem; font: 600 .72rem var(--f-mono); letter-spacing: .04em; text-transform: uppercase;
+    color: var(--ink); background: var(--white); border: 1px solid var(--ink); border-radius: 999px; cursor: pointer;
+  }
+  .cuenta-pausa:hover { background: var(--gold); }
+  @media (forced-colors: active) { .unidad { border-color: CanvasText; } }
+  @media (max-width: 680px) {
+    .cuenta-atras { margin-bottom: 3.5rem; }
+    .cuenta-reloj { gap: .6rem; }
+    .unidad { min-width: 0; flex: 1 1 0; padding: .8rem .4rem; }
+    .n { font-size: 40px; }
+    .etq { font-size: 11px; letter-spacing: .06em; }
+  }
+</style>

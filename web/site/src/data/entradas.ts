@@ -11,6 +11,9 @@ import { evento, fecha, mayuscula } from "./evento";
 // De momento (13-12-2026) cerrada: la Chispa early bird sale mañana a la vez en Weezevent y aquí (basta con ponerlo a true).
 export const ventaAbierta: boolean = false;
 
+// Cuándo abre la venta (hora de Madrid): con la venta cerrada, la sección Entradas enseña una cuenta atrás hasta aquí.
+export const aperturaVenta = "2026-12-14T17:00:00+01:00";
+
 const BASE = [
   { texto: `${mayuscula(fecha(evento.preEvento.fecha, "dia"))} · pre-evento`, incluido: true },
   { texto: `${mayuscula(fecha(evento.charlas.fecha, "dia"))} · charlas`, incluido: true },
