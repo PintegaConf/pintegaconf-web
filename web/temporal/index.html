@@ -168,8 +168,31 @@
   .venta-pronto .solo-venta, html:not(.venta-pronto) .solo-pronto { display: none; }
   /* De momento (12-12-2026) con la venta cerrada no se enseñan ni las entradas ni los precios: solo el título
      «Entradas, muy pronto a la venta». Para volver a enseñarlos, borrar esta línea. */
-  .venta-pronto .entradas .wrap > :not(h2) { display: none; }
+  .venta-pronto .entradas .wrap > :not(h2, .cuenta-atras) { display: none; }
   .venta-pronto .entradas h2 { margin: 0; }
+  /* Cuenta atrás hasta que abre la venta (assets/cuenta-atras.js); solo con la venta cerrada */
+  .cuenta-atras { display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; margin-top: 1.6rem; }
+  .cuenta-fecha { margin: 0; font: 600 18px/1.4 var(--f-sans); }
+  .cuenta-reloj { margin: 0; display: flex; flex-wrap: wrap; gap: 1rem; font: 600 18px/1.4 var(--f-sans); }
+  .cuenta-reloj[hidden] { display: none; }
+  .unidad { display: grid; justify-items: center; gap: .3rem; min-width: 110px; padding: 1rem .8rem; border: 1px solid var(--gold); background: var(--ink); }
+  .unidad .n { font: 700 56px/1 var(--f-head); color: var(--gold); font-variant-numeric: tabular-nums; }
+  .unidad .etq { font: 700 12px/1.3 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .cuenta-pausa {
+    min-height: 36px; padding: .35rem .9rem; border: 1px solid var(--gold); border-radius: 999px; cursor: pointer;
+    background: var(--ink); color: var(--gold); font: 700 12px/1.4 var(--f-mono); letter-spacing: .08em; text-transform: uppercase;
+  }
+  .cuenta-pausa:hover { text-decoration: underline; }
+  .cuenta-pausa:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  @media (forced-colors: active) { .unidad { border-color: CanvasText; } }
+  @media (max-width: 480px) {
+    .cuenta-atras { align-items: stretch; }
+    .cuenta-reloj { gap: .6rem; }
+    .unidad { min-width: 0; flex: 1 1 0; padding: .8rem .4rem; }
+    .unidad .n { font-size: 40px; }
+    .unidad .etq { font-size: 11px; letter-spacing: .06em; }
+    .cuenta-pausa { align-self: flex-start; }
+  }
   .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
   .tarifas { list-style: none; margin: 1.6rem 0 3rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
   .tarifas > li { transform: rotate(-1.2deg); transition: transform .2s var(--ease); }
@@ -400,6 +423,15 @@
   <section class="entradas" id="entradas" aria-labelledby="entradas-titulo">
     <div class="wrap">
       <h2 id="entradas-titulo">Entradas, <span class="solo-venta">ya a la venta</span><span class="solo-pronto">muy pronto a la venta</span></h2>
+      <div class="cuenta-atras solo-pronto" data-hasta="2026-12-14T17:00:00+01:00">
+        <p class="cuenta-fecha">A la venta el <time datetime="2026-12-14T17:00:00+01:00">lunes 14 de diciembre a las 17:00</time></p>
+        <p class="cuenta-reloj" role="timer" hidden>
+          <span class="unidad"><span class="n" data-u="h">00</span> <span class="etq">horas</span></span>
+          <span class="unidad"><span class="n" data-u="m">00</span> <span class="etq">minutos</span></span>
+          <span class="unidad"><span class="n" data-u="s">00</span> <span class="etq">segundos</span></span>
+        </p>
+        <button type="button" class="cuenta-pausa" hidden>Pausar cuenta atrás</button>
+      </div>
       <svg class="defs" aria-hidden="true" focusable="false">
         <!-- La llamita del logo en un solo trazado: el hueco de dentro (evenodd) deja ver el papel, como el recorte del logo -->
         <symbol id="llama" viewBox="456 247.5 16.9 35.3"><path fill="currentColor" fill-rule="evenodd" d="M 464.292969 282.441406 C 462.039062 282.214844 460.023438 280.992188 458.566406 279.257812 C 456.703125 277.03125 455.167969 273.496094 457.902344 267.632812 C 458.878906 265.539062 460.214844 263.632812 461.78125 261.9375 C 467.097656 256.183594 469.460938 255.285156 467.496094 247.8125 C 467.496094 247.8125 470.539062 250.695312 472.011719 255.394531 C 473.167969 259.085938 472.761719 263.089844 471.0625 266.566406 C 470.082031 268.574219 469.734375 269.585938 470.667969 270.882812 C 474.433594 276.113281 470.789062 283.097656 464.292969 282.441406 Z M 464.757812 277.902344 C 463.253906 277.964844 461.894531 277.027344 461.242188 275.671875 C 460.28125 273.667969 459.605469 270.03125 463.527344 265.546875 C 469.585938 258.625 469.585938 256.609375 469.585938 256.609375 C 469.585938 256.609375 471.027344 261.796875 467.566406 266.410156 C 467.566406 266.410156 465.546875 269.871094 467.277344 271.890625 C 468.707031 273.554688 467.972656 277.773438 464.757812 277.902344 Z"/></symbol>
@@ -525,5 +557,6 @@
 
 <script src="assets/pausa.js"></script>
 <script src="assets/entradas.js"></script>
+<script src="assets/cuenta-atras.js"></script>
 </body>
 </html>
