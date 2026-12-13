@@ -214,8 +214,11 @@ const miembros = equipo.map((m, indice) => {
     .formation { padding-top: 2.25rem; }
     #equipo { --fundido: 3rem; padding-bottom: calc(var(--fundido) + 4rem); }   /* fundido más corto: el título tiene 4rem de margen; sitio para el botón de pausa */
     .sec-title { margin-bottom: 1.5rem; }
-    .fondo-orbe { --orbe: min(84vw, 340px); top: calc(2.25rem + 2.5rem + min(62vw, 240px) * .36 - var(--orbe) / 2 - 14px); }
-    .formation::after { height: 45%; }
+    .formation { --orbe-movil: min(84vw, 340px); --centro-orbe: calc(2.25rem + 2.5rem + min(62vw, 240px) * .36 - 14px); }
+    .fondo-orbe { --orbe: var(--orbe-movil); top: calc(var(--centro-orbe) - var(--orbe) / 2); }
+    /* El suelo tapa el sol desde los hombros hacia abajo: si no, los rayos de abajo asoman a los lados y
+       por debajo del busto. Sin máscara CSS (en Safari deja líneas): es la misma capa de color del suelo. */
+    .formation::after { top: calc(var(--centro-orbe) + var(--orbe-movil) * .05); height: auto; background: linear-gradient(transparent, var(--equipo-suelo) calc(var(--orbe-movil) * .23)); }
     .pausa-orbe { right: 50%; transform: translateX(50%); bottom: calc(var(--fundido) + .75rem); }
     .formation-inner {
       display: flex; width: auto; max-width: none; overflow: auto hidden; scroll-snap-type: x mandatory;   /* hidden en vertical: si no, sobra lo que asoma (las bios ocultas bajan 6px) y la caja se queda con el deslizamiento hacia abajo */
