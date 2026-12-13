@@ -69,7 +69,7 @@ const temas = [
       <section id="entradas" class="tema">
         <h2>Entradas</h2>
         <PreguntaFaq numero={4} pregunta="¿Cuánto cuesta la entrada y cómo la compro?">
-          {todasALaVenta ? (
+          {ventaAbierta && (todasALaVenta ? (
             <p>
               Hay tres: {precios}, precio final con IVA incluido. Las tres incluyen el pre-evento del viernes y el día de charlas del
               sábado; lo que cambia es el post-evento y el regalo, y lo tienes en la <a href="/#entradas">sección Entradas</a>.
@@ -80,7 +80,7 @@ const temas = [
               charlas del sábado; lo tienes en la <a href="/#entradas">sección Entradas</a>. El resto de entradas saldrán más adelante:
               lo anunciaremos en redes.
             </p>
-          )}
+          ))}
           <p>
             {!ventaAbierta && "La venta abre muy pronto: lo anunciaremos en redes. "}
             Al pulsar «Comprar» vas a Weezevent, la plataforma donde vendemos las entradas. El pago se hace en su página y los datos de

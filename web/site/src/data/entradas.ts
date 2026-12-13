@@ -5,10 +5,11 @@
 
 import { evento, fecha, mayuscula } from "./evento";
 
-// Venta abierta en Weezevent. Mientras sea false, las entradas se ven con su precio pero los talones dicen «Muy pronto a
-// la venta» y no enlazan (con la venta cerrada, Weezevent enseña una página en blanco). Al abrir la venta, ponerlo a
+// Venta abierta en Weezevent. Mientras sea false, la sección Entradas solo dice «Entradas, muy pronto a la venta» (sin
+// tarjetas ni precios, como la web temporal) y la FAQ no da precios (con la venta cerrada, Weezevent enseña una página en blanco). Al abrir la venta, ponerlo a
 // true y, en la web temporal, quitar la clase venta-pronto de <html>.
-export const ventaAbierta: boolean = true;
+// De momento (13-12-2026) cerrada: la Chispa early bird sale mañana a la vez en Weezevent y aquí (basta con ponerlo a true).
+export const ventaAbierta: boolean = false;
 
 const BASE = [
   { texto: `${mayuscula(fecha(evento.preEvento.fecha, "dia"))} · pre-evento`, incluido: true },
