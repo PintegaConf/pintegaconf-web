@@ -2,10 +2,10 @@
 // Aviso legal (LSSI-CE, art. 10). Datos del titular en src/data/legal.ts. Falta la revisión legal.
 import PaginaTexto from "../layouts/PaginaTexto.astro";
 import Dato from "../components/Dato.astro";
-import { titular, ACTUALIZADO, datosLegalesCompletos } from "../data/legal";
+import { titular, ACTUALIZADO } from "../data/legal";
 import { evento } from "../data/evento";
 ---
-<PaginaTexto titulo="Aviso legal" descripcion={`Datos del titular y condiciones de uso de la web de ${evento.nombre}.`} actualizado={ACTUALIZADO} borrador={!datosLegalesCompletos}>
+<PaginaTexto titulo="Aviso legal" descripcion={`Datos del titular y condiciones de uso de la web de ${evento.nombre}.`} actualizado={ACTUALIZADO}>
   <h2>Titular de la web</h2>
   <p>En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE):</p>
   <ul>

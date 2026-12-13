@@ -12,14 +12,12 @@ interface Props {
   descripcion: string;
   /** Fecha de la última revisión del texto (AAAA-MM-DD). */
   actualizado?: string;
-  /** Muestra el aviso de borrador (textos legales sin revisar o con datos pendientes). */
-  borrador?: boolean;
   /** Texto pequeño sobre el título, con el cuadradito dorado (como en la portada). */
   antetitulo?: string;
   /** "lectura" (760px, textos largos) o "amplio" (ancho de la web, para maquetaciones propias). */
   ancho?: "lectura" | "amplio";
 }
-const { titulo, descripcion, actualizado, borrador = false, antetitulo, ancho = "lectura" } = Astro.props;
+const { titulo, descripcion, actualizado, antetitulo, ancho = "lectura" } = Astro.props;
 const fecha = actualizado
   ? new Date(actualizado).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })
   : null;
@@ -30,12 +28,6 @@ const fecha = actualizado
   <main id="contenido" tabindex="-1" class="wrap texto" data-ancho={ancho}>
     {antetitulo && <p class="antetitulo">{antetitulo}</p>}
     <h1>{titulo}</h1>
-    {borrador && (
-      <p class="borrador" role="note">
-        <strong>Borrador.</strong> Este texto está pendiente de revisión y le faltan datos.
-        No es la versión definitiva.
-      </p>
-    )}
     <slot />
     {fecha && <p class="actualizado">Última actualización: {fecha}.</p>}
   </main>
@@ -49,7 +41,6 @@ const fecha = actualizado
   .antetitulo { display: flex; align-items: center; gap: .6rem; margin: 0 0 .9rem; font: 700 13px var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text); }
   .antetitulo::before { content: ""; width: 12px; height: 12px; background: var(--gold); }
   h1 { font: 400 clamp(36px, 5vw, 48px) / 1.1 var(--f-head); color: var(--accent-text); margin: 0 0 2rem; }
-  .borrador { border: 1px dashed var(--gold); background: var(--slot-bg); color: var(--text); padding: .9rem 1.1rem; margin: 0 0 2rem; }
   .actualizado { margin-top: 3rem; font-size: 14px; color: var(--text-3); }
 
   /* Contenido del <slot /> (viene de cada página, por eso :global) */

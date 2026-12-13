@@ -2,9 +2,7 @@
 // RGPD (art. 13) a identificar al responsable del tratamiento en la política de privacidad.
 //
 // Organiza la Asociación Sysarmy Galicia, igual que Lareira Conf (datos tomados de la política de
-// privacidad de lareiraconf.es, confirmados por la organización). Mientras falte algún dato obligatorio
-// (p. ej. si se vacía el alojamiento), las páginas legales muestran el aviso de BORRADOR y el build lo avisa por consola.
-// Los textos legales deberían revisarlos una persona experta antes de publicarlos.
+// privacidad de lareiraconf.es, confirmados por la organización).
 export const titular = {
   /** Nombre o razón social. */
   nombre: "Asociación Sysarmy Galicia" as string | null,
@@ -19,15 +17,5 @@ export const titular = {
   email: "administracion@sysarmygalicia.com",
 };
 
-/** Empresa que aloja la web (encargada del tratamiento). La misma que alojaba lareiraconf.es. */
-export const alojamiento = "Raiola Networks" as string | null;
-
 /** Fecha de la última revisión de los textos legales. */
 export const ACTUALIZADO = "2026-12-13";
-
-/** ¿Están todos los datos obligatorios? (el registro es opcional) */
-export const datosLegalesCompletos = Boolean(titular.nombre && titular.nif && titular.domicilio && alojamiento);
-
-if (!datosLegalesCompletos) {
-  console.warn("[legal] Faltan datos del titular o del alojamiento en src/data/legal.ts: las páginas legales se publican como BORRADOR.");
-}

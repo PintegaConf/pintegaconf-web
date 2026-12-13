@@ -4,10 +4,9 @@
 // decían «en los que el ponente pueda aparecer», «3º», «autorizado», «la Europea»). No reescribirla ni "mejorarla":
 // si cambia, que cambie el texto que se le pase. Fuente: Gallegarmy/LareiraConf-MainPage, src/i18n/es.json → privacyPolicy.
 import PaginaTexto from "../layouts/PaginaTexto.astro";
-import { datosLegalesCompletos } from "../data/legal";
 import { evento } from "../data/evento";
 ---
-<PaginaTexto titulo="Política de privacidad" descripcion={`Qué datos tratamos en ${evento.nombre}, para qué y cuáles son tus derechos.`} actualizado="2026-01-06" borrador={!datosLegalesCompletos}>
+<PaginaTexto titulo="Política de privacidad" descripcion={`Qué datos tratamos en ${evento.nombre}, para qué y cuáles son tus derechos.`} actualizado="2026-01-06">
   <p>En cumplimiento con la normativa vigente sobre protección de datos personales, se le informa de los siguientes aspectos:</p>
 
   <h2>Responsable del tratamiento</h2>
