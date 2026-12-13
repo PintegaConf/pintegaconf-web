@@ -83,6 +83,8 @@ main:focus { outline: none; box-shadow: none; }
 .panel { --slot-fondo: transparent; }
 /* Los logos reales se ven en blanco (oscuro) o negro (claro) y recuperan su color al pasar el ratón */
 .logo-slot img { max-width: 78%; max-height: 66%; object-fit: contain; filter: var(--logo-filter); opacity: .85; transition: filter .3s, opacity .3s; }
+/* Logos con letras dentro de una mancha (Sysarmy): en blanco o negro solo quedaría la silueta; en gris se leen */
+.logo-slot img.gris { filter: var(--logo-filter-gris); max-height: 86%; }
 .logo-slot:hover img { filter: none; opacity: 1; }
 .logo-slot:has(img) { border-style: solid; border-color: var(--line); }
 

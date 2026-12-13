@@ -15,10 +15,10 @@ const { logo, texto } = Astro.props;
 {logo ? (
   logo.url ? (
     <a class="logo-slot" href={logo.url} target="_blank" rel="noopener noreferrer" aria-label={`${logo.alt} (se abre en otra pestaña)`}>
-      <Image src={logo.src} alt={logo.alt} width={300} />
+      <Image src={logo.src} alt={logo.alt} width={300} class:list={{ gris: logo.gris }} />
     </a>
   ) : (
-    <div class="logo-slot"><Image src={logo.src} alt={logo.alt} width={300} /></div>
+    <div class="logo-slot"><Image src={logo.src} alt={logo.alt} width={300} class:list={{ gris: logo.gris }} /></div>
   )
 ) : (
   <div class="logo-slot" aria-hidden="true">{texto}</div>

@@ -15,6 +15,9 @@ import allenta from "../assets/patrocinadores/allenta.svg";
 // Colaboradores: Diseñarte hizo el diseño (logo pasado por Matías, revisado: sin scripts ni enlaces externos; viewBox
 // recortado a su contenido con 5 de margen, que traía mucho aire arriba y abajo y se veía pequeño).
 import disenarte from "../assets/colaboradores/disenarte.svg";
+// Comunidades: Sysarmy Galicia, el SVG de la web de Lareira Conf (src/img/crew/sysarmy.svg; revisado: sin scripts ni
+// enlaces externos, solo PNG incrustados) con el viewBox recortado al mapa con 5 de margen (traía mucho aire alrededor).
+import sysarmy from "../assets/comunidades/sysarmy-galicia.svg";
 
 export interface Logo {
   src: ImageMetadata;
@@ -22,6 +25,8 @@ export interface Logo {
   url?: string;
   /** Patrocinador firmado que aún no se ha anunciado: no sale en la web hasta quitarle esto (Patrocinadores.astro). */
   oculto?: boolean;
+  /** Logo con letras dentro de una mancha: en reposo va en gris (y en oscuro invertido) en vez de en silueta. */
+  gris?: boolean;
 }
 
 export interface Nivel {
@@ -59,4 +64,6 @@ export const niveles: Nivel[] = [
 export const colaboradores: Logo[] = [
   { src: disenarte, alt: "Diseñarte", url: "https://diseniarte.com/" },
 ];
-export const comunidades: Logo[] = [];
+export const comunidades: Logo[] = [
+  { src: sysarmy, alt: "Sysarmy Galicia", url: "https://sysarmy.galicia.dev/", gris: true },
+];
