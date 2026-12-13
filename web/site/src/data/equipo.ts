@@ -130,7 +130,7 @@ export const equipo: Miembro[] = [
     rol: "Desarrollador Front-End",
     fila: "delante",
     ilustracion: ilustraciones.carlos,
-    bio: "Le definimos como juguetón, risueño y un poco Border Collie. Busca nuevas experiencias para siempre divertirse y conocer más personas y comunidades dentro del sector IT.",
+    bio: "Desarrollador de aplicaciones móviles. Siempre intentando buscar el lado positivo y darle vueltas a todo para buscar soluciones. Aunque le gustaría estar tranquilo, la vida lo arrolla. Siempre buscando divertirse y conocer más personas y comunidades dentro del sector IT.",
     redes: [{ nombre: "LinkedIn", url: "https://www.linkedin.com/in/carlos-santillana-garabana-526b501a1/" }],
   },
 ];
