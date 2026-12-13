@@ -114,7 +114,7 @@ export const equipo: Miembro[] = [
     rol: "Desarrolladora Full-Stack",
     fila: "delante",
     ilustracion: ilustraciones.tiziana,
-    bio: "Amaña los fregados que asustan (a ella no parece asustarle >:D). Amante de la lectura, la música y del caos.",
+    bio: "Le gusta el caos, pero solo para ponerle orden. Guarda lo importante y no lo suelta: organiza el campamento sin hacer ruido, sostiene lo que se cae y se queda cuando algo se rompe. Mientras otros se agobian, ella ya está buscando la salida, y casi siempre la encuentra. Viene de los rincones más oscuros del código, pero lleva su propia luz.",
     redes: [{ nombre: "LinkedIn", url: "https://www.linkedin.com/in/tizianaamica/" }],
   },
   {
