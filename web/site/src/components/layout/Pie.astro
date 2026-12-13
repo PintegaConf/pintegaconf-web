@@ -45,7 +45,7 @@ const actual = Astro.url.pathname;
      soporte o con reducir movimiento, está quieta en su sitio). */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      .salamandra { animation: paseo linear both; animation-timeline: --pie; animation-range: entry 0% entry 100%; }
+      .salamandra { animation-name: paseo; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --pie; animation-range: entry 0% entry 100%; }
     }
   }
   @keyframes paseo {
