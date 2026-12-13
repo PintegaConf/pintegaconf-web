@@ -22,6 +22,7 @@ Idioma de trabajo: **español**. El usuario es Matías (organización, sistemas/
 - **Charlas:** 30–45 min de media, duraciones variadas (no slot fijo). La agenda la organizará Matías más adelante.
 - **Niveles de patrocinio:** Dragón > Basilisco > Tritón > Ajolote. **Dragón es exclusivo: una sola empresa** (un único hueco en la web).
 - **Colaboradores (25-11-2026):** Diseñarte (se encargó del diseño), logo en `web/site/src/assets/colaboradores/` y enlace a https://diseniarte.com/.
+- **Comunidades (13-12-2026):** Sysarmy Galicia (SVG de la web de Lareira, enlace a https://sysarmy.galicia.dev/) y GDG Coruña (logo oficial de la torre que pasó Matías, enlace a https://linktr.ee/gdgacoruna). Logos en `web/site/src/assets/comunidades/`. El de Sysarmy lleva `gris: true` (en silueta se perdían las letras: a Matías le importa que se lea SYSARMY).
 - **Patrocinadores confirmados (1-11-2026):** Basilisco: Raiola Networks, Next Digital y Allenta; Tritón: Teimas. **Denodo (Basilisco) aún no ha firmado:** su logo está en el repositorio pero desactivado (línea comentada en `patrocinio.ts`); activarlo cuando Matías lo confirme. Logos en `web/site/src/assets/patrocinadores/` (los de la web de Lareira, `Gallegarmy/LareiraConf-MainPage`, `src/img/sponsors/`; el de Allenta lo pasó Matías). Revisar cada SVG antes de meterlo (sin scripts ni enlaces externos) y que su tamaño óptico cuadre con los demás (al de Allenta se le dio margen en el `viewBox`).
 
 ## Mapa
@@ -57,7 +58,7 @@ Seguridad del proyecto: `.npmrc` con `ignore-scripts` y versiones exactas (no qu
 
 - **Venta de entradas con Weezevent:** tarifas (con early bird) y los enlaces de los tres módulos filtrados ya están (1-11-2026). Desde el 9-12-2026 las webs venden solo la Chispa early bird (15 €), con `ventaAbierta = true` y sin `venta-pronto` en la temporal. Falta confirmar que el módulo de Chispa vende la tarifa early bird, sacar Llama y Hoguera cuando toque y quitar el borrador de la PR #26. **Ojo al fusionar:** `deploy.yml` publica en el servidor al fusionar una PR en `main`. Lista completa en `claude/docs/entradas-weezevent.md`.
 - Web temporal "en obras" hecha en `web/temporal/`, con fuentes autoalojadas, CSP propia y aviso legal en `/aviso-legal/` (copia del de Astro sin el enlace a privacidad/cookies: si cambia uno, cambiar el otro). Portada compacta en ≤ 480 px para que las redes se vean sin bajar en un iPhone SE (375×548). Es la que se va a publicar (ver Publicación).
-- Line-up de ponentes, el resto de patrocinadores (`logos` de cada nivel en `web/site/src/data/patrocinio.ts`), colaboradores y comunidades.
+- Line-up de ponentes, el resto de patrocinadores (`logos` de cada nivel en `web/site/src/data/patrocinio.ts`), colaboradores y el resto de comunidades.
 - Agenda: detalles del pre-evento (viernes 9) y horario de charlas (sábado 10).
 - **Accesibilidad: probar con lectores de pantalla reales** (VoiceOver macOS/iOS, NVDA, TalkBack) y actualizar la declaración. Lo automático y el teclado ya están (sep 2026).
 - **Renovar `security.txt`** antes del 26-09-2027.
