@@ -98,7 +98,7 @@ main:focus { outline: none; box-shadow: none; }
    al bajar (scroll-driven, sin JS; solo se mueve con el scroll del visitante). Sin soporte, se queda en silueta. */
 @media (hover: none) {
   @supports (animation-timeline: view()) {
-    .logo-slot img { --filtro: var(--logo-filter); animation: logo-centro linear both; animation-timeline: view(); }
+    .logo-slot img { --filtro: var(--logo-filter); animation-name: logo-centro; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); }
     .logo-slot img.gris { --filtro: var(--logo-filter-gris); }
   }
 }
