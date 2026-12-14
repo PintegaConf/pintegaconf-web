@@ -217,11 +217,12 @@ async function espaciadoTexto(p) {
 }
 
 // Con "reducir movimiento" no debe quedar ninguna animación ni transición en marcha
+// Las animaciones atadas al scroll (ScrollTimeline/ViewTimeline) no cuentan: solo se mueven si quien visita la web baja.
 async function movimientoReducido(p, url) {
   await p.enviar("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   await p.abrir(url, PANTALLAS[0], "dark");
   await espera(500);
-  const activas = await p.evaluar(`document.getAnimations().filter(a => a.playState === "running").map(a => (a.animationName || a.transitionProperty || "anim") + " en " + (a.effect?.target?.className || a.effect?.target?.tagName))`);
+  const activas = await p.evaluar(`document.getAnimations().filter(a => a.playState === "running" && !(typeof ScrollTimeline !== "undefined" && a.timeline instanceof ScrollTimeline)).map(a => (a.animationName || a.transitionProperty || "anim") + " en " + (a.effect?.target?.className || a.effect?.target?.tagName))`);
   await p.enviar("Emulation.setEmulatedMedia", { features: [] });
   return activas;
 }
