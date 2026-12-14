@@ -5,7 +5,6 @@
 import { Image } from "astro:assets";
 import orbe from "../../assets/marca/orbe.png";
 import { evento, fecha, mayuscula } from "../../data/evento";
-import { ventaAbierta } from "../../data/entradas";
 ---
 <section class="hero" id="inicio">
   <div class="wrap hero-grid">
@@ -33,7 +32,7 @@ import { ventaAbierta } from "../../data/entradas";
       <div class="cta">
         <!-- A la sección Entradas: allí se elige entre las tres y cada una lleva a Weezevent -->
         <a class="entrada" href="#entradas">
-          <span class="entrada-texto">{ventaAbierta ? "Compra tu entrada" : "Muy pronto a la venta"} <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="entrada-texto"><span data-venta="abierta">Compra tu entrada</span><span data-venta="cerrada">Muy pronto a la venta</span> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           <span class="entrada-talon" aria-hidden="true"><span></span></span>
         </a>
         <a class="btn btn-ghost" href="#agenda">Ver agenda</a>

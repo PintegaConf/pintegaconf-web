@@ -2,6 +2,7 @@
 // Esqueleto de cada página: <head> (SEO, redes, schema.org, fuentes, tema) y <body>.
 import { Font } from "astro:assets";
 import { evento, fecha, mayuscula } from "../data/evento";
+import { ventaAbierta, aperturaVenta } from "../data/entradas";
 import "../styles/tokens.css";
 import "../styles/base.css";
 
@@ -47,7 +48,7 @@ const usuarioX = perfilX && "usuario" in perfilX ? perfilX.usuario : undefined;
 const schemaJson = JSON.stringify(schemaEvento).replace(/</g, "\\u003c");
 ---
 <!doctype html>
-<html lang="es">
+<html lang="es" class:list={{ "venta-abierta": ventaAbierta }} data-apertura={ventaAbierta ? undefined : aperturaVenta}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -82,6 +83,11 @@ const schemaJson = JSON.stringify(schemaEvento).replace(/</g, "\\u003c");
          Tiene que ir en línea (is:inline); lo demás del tema está en scripts/tema.ts. -->
     <script is:inline>
       try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+    <!-- Apertura de la venta: a partir de data-apertura (aperturaVenta) se abre sola, también antes de pintar. Al llegar a
+         cero, la cuenta atrás (scripts/entradas/cuenta-atras.ts) pone la misma clase. -->
+    <script is:inline>
+      { const a = document.documentElement.dataset.apertura; if (a && Date.now() >= Date.parse(a)) document.documentElement.classList.add("venta-abierta"); }
     </script>
   </head>
   <body>

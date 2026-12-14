@@ -5,7 +5,7 @@
 import PaginaTexto from "../layouts/PaginaTexto.astro";
 import PreguntaFaq from "../components/PreguntaFaq.astro";
 import { evento, fecha, mailto } from "../data/evento";
-import { entradas, entradasALaVenta, ventaAbierta } from "../data/entradas";
+import { entradas, entradasALaVenta } from "../data/entradas";
 
 // «Chispa (25 €), Llama (50 €) y Hoguera (70 €)»; solo las que no están ocultas, con su precio early bird si lo tienen
 const precios = new Intl.ListFormat("es").format(
@@ -69,20 +69,20 @@ const temas = [
       <section id="entradas" class="tema">
         <h2>Entradas</h2>
         <PreguntaFaq numero={4} pregunta="¿Cuánto cuesta la entrada y cómo la compro?">
-          {ventaAbierta && (todasALaVenta ? (
-            <p>
+          {todasALaVenta ? (
+            <p data-venta="abierta">
               Hay tres: {precios}, precio final con IVA incluido. Las tres incluyen el pre-evento del viernes y el día de charlas del
               sábado; lo que cambia es el post-evento y el regalo, y lo tienes en la <a href="/#entradas">sección Entradas</a>.
             </p>
           ) : (
-            <p>
+            <p data-venta="abierta">
               De momento está a la venta: {precios}, precio final con IVA incluido. Incluye el pre-evento del viernes y el día de
               charlas del sábado; lo tienes en la <a href="/#entradas">sección Entradas</a>. El resto de entradas saldrán más adelante:
               lo anunciaremos en redes.
             </p>
-          ))}
+          )}
           <p>
-            {!ventaAbierta && "La venta abre muy pronto: lo anunciaremos en redes. "}
+            <span data-venta="cerrada">La venta abre muy pronto: lo anunciaremos en redes.</span>{" "}
             Al pulsar «Comprar» vas a Weezevent, la plataforma donde vendemos las entradas. El pago se hace en su página y los datos de
             tu tarjeta nunca pasan por esta web. Si necesitas factura (por ejemplo, para tu empresa), pídela al pagar.
           </p>
