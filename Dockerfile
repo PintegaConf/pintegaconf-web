@@ -10,7 +10,7 @@
 
 # 1) Compilar la web con Node 24. Al compilar, Astro descarga las fuentes de Google (luego se sirven
 #    desde nuestro dominio): el servidor que construye la imagen necesita salida a internet.
-FROM node:24.23.0-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS web
+FROM node:26.15.0-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS web
 WORKDIR /site
 # Primero solo las dependencias (con el .npmrc: sin scripts de instalación), para aprovechar la caché
 COPY web/site/package.json web/site/package-lock.json web/site/.npmrc ./
