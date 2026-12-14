@@ -5,9 +5,8 @@
 // Con una sola columna (≤ 980 px) cada entrada es un desplegable (<details>) cerrado: se ven las tres de un vistazo
 // (nombre, precio y lo que la distingue) y al abrirla salen lo que incluye y el talón. scripts/entradas/selector.ts
 // las cierra en una columna y las deja fijas en escritorio; sin JS, todas abiertas.
-// Con la venta aún cerrada (ventaAbierta = false), el talón dice «Muy pronto a la venta» y no es un enlace.
 // Solo salen las que no están ocultas; si queda una sola, va centrada y siempre abierta (también en móvil).
-import { entradas, entradasALaVenta, ventaAbierta } from "../../data/entradas";
+import { entradas, entradasALaVenta } from "../../data/entradas";
 ---
 <svg class="defs" aria-hidden="true" focusable="false">
   <!-- La llamita del logo en un solo trazado: el hueco de dentro (evenodd) deja ver el papel, como el recorte del logo -->
@@ -39,17 +38,10 @@ import { entradas, entradasALaVenta, ventaAbierta } from "../../data/entradas";
             </li>
           ))}
         </ul>
-        {ventaAbierta ? (
-          <a class="tarifa-talon" href={e.tienda}>
-            Comprar {e.nombre}
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </a>
-        ) : (
-          <p class="tarifa-talon">
-            Muy pronto a la venta
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2" /><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </p>
-        )}
+        <a class="tarifa-talon" href={e.tienda}>
+          Comprar {e.nombre}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
       </details>
     </li>
   ))}

@@ -15,8 +15,7 @@ if (caja) {
     if (quedan === 0) {
       clearInterval(id);
       id = undefined;
-      boton.hidden = true;
-      reloj.textContent = "¡Ya es la hora! Recarga la página en unos minutos.";
+      document.documentElement.classList.add("venta-abierta");   // fuera la cuenta atrás, dentro las entradas (styles/base.css)
       return false;
     }
     h.textContent = dos(Math.floor(quedan / 3600));

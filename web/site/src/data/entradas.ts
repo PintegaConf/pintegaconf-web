@@ -5,13 +5,14 @@
 
 import { evento, fecha, mayuscula } from "./evento";
 
-// Venta abierta en Weezevent. Mientras sea false, la sección Entradas solo dice «Entradas, muy pronto a la venta» (sin
-// tarjetas ni precios, como la web temporal) y la FAQ no da precios (con la venta cerrada, Weezevent enseña una página en blanco). Al abrir la venta, ponerlo a
-// true y, en la web temporal, quitar la clase venta-pronto de <html>.
-// De momento (13-12-2026) cerrada: la Chispa early bird sale mañana a la vez en Weezevent y aquí (basta con ponerlo a true).
+// Venta abierta en Weezevent. Mientras sea false, la web se abre sola en aperturaVenta (con el reloj del navegador de
+// cada visitante): hasta entonces, la sección Entradas solo dice «Entradas, muy pronto a la venta» con una cuenta atrás y
+// la FAQ no da precios; desde esa hora, las entradas a la venta, sin desplegar ni recargar (clase venta-abierta en <html>,
+// ver layouts/Base.astro; sin JS se queda cerrada). Con true, abierta siempre, también sin JS.
+// 14-12-2026: la Chispa early bird se abre sola a las 17:00 y Matías la activa a la vez en Weezevent desde el móvil.
 export const ventaAbierta: boolean = false;
 
-// Cuándo abre la venta (hora de Madrid): con la venta cerrada, la sección Entradas enseña una cuenta atrás hasta aquí.
+// Cuándo abre la venta (hora de Madrid).
 export const aperturaVenta = "2026-12-14T17:00:00+01:00";
 
 const BASE = [

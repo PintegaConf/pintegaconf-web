@@ -134,3 +134,7 @@ main:focus { outline: none; box-shadow: none; }
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+
+/* Venta de entradas: [data-venta="cerrada"] sale hasta que abre la venta y [data-venta="abierta"] desde entonces (clase
+   venta-abierta en <html>, ver layouts/Base.astro). Sin JS y con la venta cerrada, solo lo de «cerrada». */
+html:not(.venta-abierta) [data-venta="abierta"], .venta-abierta [data-venta="cerrada"] { display: none !important; }

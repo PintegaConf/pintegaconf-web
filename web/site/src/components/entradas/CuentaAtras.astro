@@ -1,7 +1,8 @@
 ---
 // Cuenta atrás hasta que abre la venta (aperturaVenta en data/entradas.ts); solo sale con la venta cerrada. Sin JS, solo
 // la fecha. Cambia cada segundo en paralelo al resto de la página, así que lleva botón de pausa (WCAG 2.2.2). role="timer"
-// no anuncia cada cambio a los lectores de pantalla. Al llegar a cero pide recargar: la venta se abre con un despliegue.
+// no anuncia cada cambio a los lectores de pantalla. Al llegar a cero se abre la venta sin recargar (clase venta-abierta, ver
+// layouts/Base.astro).
 // Es la misma que la de la web temporal (assets/cuenta-atras.js): si cambia una, cambiar la otra.
 import { aperturaVenta } from "../../data/entradas";
 
