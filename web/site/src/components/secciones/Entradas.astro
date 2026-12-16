@@ -14,16 +14,14 @@ const DISENO_ENTRADA = "ninguna" as "wallet" | "clasico" | "ninguna";   // Â«asÂ
 <section id="entradas">
   <div class="wrap">
     <!-- Con la venta cerrada, solo el aviso: ni tarjetas ni precios (igual que la web temporal) -->
-    <!-- Las dos versiones van en el HTML: a la hora de abrir la venta se cambia sola (data-venta, ver styles/base.css) -->
-    <h2 class="sec-title">ENTRADAS<span data-venta="cerrada">, MUY PRONTO A LA VENTA</span></h2>
-    <div data-venta="cerrada"><CuentaAtras /></div>
-    <div data-venta="abierta">
-      <SelectorEntradas />
-      <div class:list={["tickets", { sola: DISENO_ENTRADA === "ninguna" }]}>
-        {DISENO_ENTRADA === "wallet" && <PaseWallet />}
-        {DISENO_ENTRADA === "clasico" && <TicketClasico />}
-        <ComoComprar />
-      </div>
+    <!-- Lo de cada fase de la venta va en el HTML y se cambia solo a su hora (data-venta, ver data/entradas.ts) -->
+    <h2 class="sec-title">ENTRADAS<span data-venta="pronto">, MUY PRONTO A LA VENTA</span></h2>
+    <div data-venta="pronto"><CuentaAtras /></div>
+    <SelectorEntradas />
+    <div class:list={["tickets", { sola: DISENO_ENTRADA === "ninguna" }]}>
+      {DISENO_ENTRADA === "wallet" && <PaseWallet />}
+      {DISENO_ENTRADA === "clasico" && <TicketClasico />}
+      <ComoComprar />
     </div>
   </div>
 </section>

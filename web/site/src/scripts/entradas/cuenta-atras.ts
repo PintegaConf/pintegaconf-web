@@ -15,7 +15,6 @@ if (caja) {
     if (quedan === 0) {
       clearInterval(id);
       id = undefined;
-      document.documentElement.classList.add("venta-abierta");   // fuera la cuenta atrás, dentro las entradas (styles/base.css)
       return false;
     }
     h.textContent = dos(Math.floor(quedan / 3600));

@@ -135,6 +135,7 @@ main:focus { outline: none; box-shadow: none; }
   .btn { transition: none; }
 }
 
-/* Venta de entradas: [data-venta="cerrada"] sale hasta que abre la venta y [data-venta="abierta"] desde entonces (clase
-   venta-abierta en <html>, ver layouts/Base.astro). Sin JS y con la venta cerrada, solo lo de «cerrada». */
-html:not(.venta-abierta) [data-venta="abierta"], .venta-abierta [data-venta="cerrada"] { display: none !important; }
+/* Venta de entradas: cada [data-venta] solo se ve en las fases que nombra (data-fase en <html>, ver data/entradas.ts) */
+[data-fase="agotada"] [data-venta]:not([data-venta~="agotada"]),
+[data-fase="pronto"] [data-venta]:not([data-venta~="pronto"]),
+[data-fase="abierta"] [data-venta]:not([data-venta~="abierta"]) { display: none !important; }
