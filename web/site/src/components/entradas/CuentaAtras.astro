@@ -1,14 +1,9 @@
 ---
 // Cuenta atrás hasta que abre la venta (aperturaVenta en data/entradas.ts); solo sale con la venta cerrada. Sin JS, solo
 // la fecha. Cambia cada segundo en paralelo al resto de la página, así que lleva botón de pausa (WCAG 2.2.2). role="timer"
-// no anuncia cada cambio a los lectores de pantalla. Al llegar a cero se abre la venta sin recargar (clase venta-abierta, ver
-// layouts/Base.astro).
+// no anuncia cada cambio a los lectores de pantalla. Al llegar a cero la web pasa sola a la fase «abierta» (layouts/Base.astro).
 // Es la misma que la de la web temporal (assets/cuenta-atras.js): si cambia una, cambiar la otra.
-import { aperturaVenta } from "../../data/entradas";
-
-const d = new Date(aperturaVenta);
-const madrid = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("es", { timeZone: "Europe/Madrid", ...o }).format(d);
-const cuando = `${madrid({ weekday: "long", day: "numeric", month: "long" }).replace(",", "")} a las ${madrid({ hour: "2-digit", minute: "2-digit" })}`;
+import { aperturaVenta, cuandoAbre as cuando } from "../../data/entradas";
 ---
 <div class="cuenta-atras" data-hasta={aperturaVenta}>
   <p class="cuenta-fecha">A la venta el <time datetime={aperturaVenta}>{cuando}</time></p>

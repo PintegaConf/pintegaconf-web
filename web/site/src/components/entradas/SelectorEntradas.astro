@@ -5,8 +5,15 @@
 // Con una sola columna (≤ 980 px) cada entrada es un desplegable (<details>) cerrado: se ven las tres de un vistazo
 // (nombre, precio y lo que la distingue) y al abrirla salen lo que incluye y el talón. scripts/entradas/selector.ts
 // las cierra en una columna y las deja fijas en escritorio; sin JS, todas abiertas.
-// Solo salen las que no están ocultas; si queda una sola, va centrada y siempre abierta (también en móvil).
-import { entradas, entradasALaVenta } from "../../data/entradas";
+// Dos listas, cada una para sus fases de la venta (data-venta, ver data/entradas.ts): la Chispa early bird agotada
+// («Sold out») y las tres a su precio; en «pronto» el talón dice «Muy pronto a la venta» y aún no es un enlace. Una lista
+// de una sola entrada va centrada y siempre abierta (también en móvil).
+import { earlyBird, entradas } from "../../data/entradas";
+
+const listas = [
+  { fases: "agotada", lista: [earlyBird] },
+  { fases: "pronto abierta", lista: entradas },
+];
 ---
 <svg class="defs" aria-hidden="true" focusable="false">
   <!-- La llamita del logo en un solo trazado: el hueco de dentro (evenodd) deja ver el papel, como el recorte del logo -->
@@ -15,16 +22,17 @@ import { entradas, entradasALaVenta } from "../../data/entradas";
   </symbol>
 </svg>
 <!-- role="list": Safari quita la semántica de lista cuando no hay viñetas -->
-<ul class:list={["tarifas", { una: entradasALaVenta.length === 1 }]} role="list">
-  {entradasALaVenta.map((e) => (
+{listas.map(({ fases, lista }) => (
+<ul class:list={["tarifas", { una: lista.length === 1 }]} role="list" data-venta={fases}>
+  {lista.map((e: typeof earlyBird | (typeof entradas)[number]) => (
     <li>
-      <details class:list={["tarifa", { agotada: e.agotada }]} open>
+      <details class:list={["tarifa", { agotada: "agotada" in e }]} open>
         <summary class="tarifa-cabecera">
           <span class="llamas" aria-hidden="true">
-            {Array.from({ length: entradas.indexOf(e) + 1 }, () => <svg viewBox="0 0 16.9 35.3"><use href="#llama-entrada" /></svg>)}
+            {Array.from({ length: entradas.findIndex((x) => x.nombre === e.nombre) + 1 }, () => <svg viewBox="0 0 16.9 35.3"><use href="#llama-entrada" /></svg>)}
           </span>
-          <h3 class="tarifa-nombre">{e.nombre}{e.earlyBird !== undefined && <small> early bird</small>}</h3>
-          <span class="precio"><span class="importe">{e.earlyBird ?? e.precio}&nbsp;€</span> <small>IVA incluido</small></span>
+          <h3 class="tarifa-nombre">{e.nombre}{"earlyBird" in e && <small> early bird</small>}</h3>
+          <span class="precio"><span class="importe">{e.precio}&nbsp;€</span> <small>IVA incluido</small></span>
           <span class="resumen">{e.resumen}</span>
           <svg class="flecha-abrir" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </summary>
@@ -38,19 +46,24 @@ import { entradas, entradasALaVenta } from "../../data/entradas";
             </li>
           ))}
         </ul>
-        {e.agotada ? (<>
+        {"agotada" in e ? (<>
           <span class="sello" lang="en" aria-hidden="true">Sold out</span>
           <p class="tarifa-talon">Agotadas</p>
-        </>) : (
-          <a class="tarifa-talon" href={e.tienda}>
+        </>) : (<>
+          <a class="tarifa-talon" href={e.tienda} data-venta="abierta">
             Comprar {e.nombre}
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </a>
-        )}
+          <p class="tarifa-talon" data-venta="pronto">
+            Muy pronto a la venta
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2" /><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </p>
+        </>)}
       </details>
     </li>
   ))}
 </ul>
+))}
 
 <script>
   import "../../scripts/entradas/selector";

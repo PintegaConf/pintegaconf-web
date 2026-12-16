@@ -4,18 +4,19 @@
 import { UNA_COLUMNA, requerido } from "../lib/medios";
 
 const tarifas = document.querySelectorAll<HTMLDetailsElement>("details.tarifa");
-const plegables = () => UNA_COLUMNA.matches && tarifas.length > 1;
+// Las de una lista de una sola entrada (.una) no se pliegan
+const plegable = (t: HTMLElement) => UNA_COLUMNA.matches && !t.closest(".una");
 
 function ajustar() {
   for (const tarifa of tarifas) {
-    tarifa.open = !plegables();
-    requerido<HTMLElement>("summary", tarifa).tabIndex = plegables() ? 0 : -1;
+    tarifa.open = !plegable(tarifa);
+    requerido<HTMLElement>("summary", tarifa).tabIndex = plegable(tarifa) ? 0 : -1;
   }
 }
 
 for (const tarifa of tarifas) {
   requerido<HTMLElement>("summary", tarifa).addEventListener("click", (e) => {
-    if (!plegables()) e.preventDefault();
+    if (!plegable(tarifa)) e.preventDefault();
   });
 }
 ajustar();
