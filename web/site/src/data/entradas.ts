@@ -25,6 +25,7 @@ export const entradas = [
     nombre: "Chispa",
     precio: 25,
     earlyBird: 15,   // mientras dure, es el precio que se enseña (y la tarifa que vende su módulo de Weezevent)
+    agotada: true,   // 16-12-2026: early bird agotada. Sello «Sold out» y el talón sin enlace (ver SelectorEntradas)
     resumen: "Sin post-evento",   // lo que la distingue: se ve con el desplegable cerrado (móvil)
     incluye: [...BASE, { texto: "Sin post-evento", incluido: false }],
     tienda: "https://widget.weezevent.com/ticket/3dc446fe-73e3-42d7-81bb-ea62f7945ecf?id_evenement=2561671&locale=es-ES&code=42734",
@@ -50,3 +51,5 @@ export const entradas = [
 // De momento (9-12-2026) solo se vende la Chispa early bird: Llama y Hoguera llevan `oculta: true`. Para volver a
 // enseñarlas, quitar esa línea (y descomentarlas en la web temporal).
 export const entradasALaVenta = entradas.filter((e) => !e.oculta);
+// Todas las que se enseñan están agotadas: la portada y la FAQ lo dicen (16-12-2026, la Chispa early bird)
+export const agotadas = entradasALaVenta.every((e) => e.agotada);

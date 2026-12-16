@@ -18,13 +18,13 @@ import { entradas, entradasALaVenta } from "../../data/entradas";
 <ul class:list={["tarifas", { una: entradasALaVenta.length === 1 }]} role="list">
   {entradasALaVenta.map((e) => (
     <li>
-      <details class="tarifa" open>
+      <details class:list={["tarifa", { agotada: e.agotada }]} open>
         <summary class="tarifa-cabecera">
           <span class="llamas" aria-hidden="true">
             {Array.from({ length: entradas.indexOf(e) + 1 }, () => <svg viewBox="0 0 16.9 35.3"><use href="#llama-entrada" /></svg>)}
           </span>
           <h3 class="tarifa-nombre">{e.nombre}{e.earlyBird !== undefined && <small> early bird</small>}</h3>
-          <span class="precio">{e.earlyBird ?? e.precio}&nbsp;€ <small>IVA incluido</small></span>
+          <span class="precio"><span class="importe">{e.earlyBird ?? e.precio}&nbsp;€</span> <small>IVA incluido</small></span>
           <span class="resumen">{e.resumen}</span>
           <svg class="flecha-abrir" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </summary>
@@ -38,10 +38,15 @@ import { entradas, entradasALaVenta } from "../../data/entradas";
             </li>
           ))}
         </ul>
-        <a class="tarifa-talon" href={e.tienda}>
-          Comprar {e.nombre}
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </a>
+        {e.agotada ? (<>
+          <span class="sello" lang="en" aria-hidden="true">Sold out</span>
+          <p class="tarifa-talon">Agotadas</p>
+        </>) : (
+          <a class="tarifa-talon" href={e.tienda}>
+            Comprar {e.nombre}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
+        )}
       </details>
     </li>
   ))}
@@ -58,7 +63,17 @@ import { entradas, entradasALaVenta } from "../../data/entradas";
   .tarifas > li:nth-child(2) { transform: rotate(.8deg); }
   .tarifas > li:nth-child(3) { transform: rotate(-.5deg); }
   .tarifas > li:hover, .tarifas > li:focus-within { transform: translateY(-6px); }
-  .tarifa { background: var(--gold); color: var(--ink); }
+  .tarifa { position: relative; background: var(--gold); color: var(--ink); }
+  /* Agotada: tarjeta apagada en gris (el negro sobre gris sigue pasando AA) y un sello grande dorado sobre negro que la
+     cruza (decorativo: el talón dice «Agotadas» y el precio va tachado) */
+  .tarifa.agotada { background: #b4b1a9; }   /* gris piedra: el negro encima, 8:1 */
+  .agotada > :not(.sello) { filter: grayscale(1); }
+  .agotada .importe { text-decoration: line-through; text-decoration-thickness: 4px; }
+  .sello {
+    position: absolute; top: 50%; left: 50%; z-index: 1; padding: .5rem 1.1rem; white-space: nowrap; transform: translate(-50%, -50%) rotate(-14deg);
+    background: var(--ink); color: var(--gold); border: 5px double var(--gold); border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / .45);
+    font: 700 46px/1 var(--f-head); letter-spacing: .04em; text-transform: uppercase; pointer-events: none;
+  }
 
   /* Cabecera (<summary>): en escritorio, llamitas, nombre y precio en columna; no despliega nada */
   .tarifa-cabecera { display: grid; grid-template-areas: "llamas" "nombre" "precio"; padding: 1.6rem 1.6rem 1.2rem; list-style: none; cursor: default; }
@@ -93,7 +108,7 @@ import { entradas, entradasALaVenta } from "../../data/entradas";
 
   @media (forced-colors: active) {
     .tarifa { border: 2px solid CanvasText; }
-    .tarifa-talon { border-color: CanvasText; }
+    .tarifa-talon, .sello { border-color: CanvasText; }
   }
   @media (prefers-reduced-motion: reduce) { .tarifas > li, .tarifa-talon svg, .flecha-abrir { transition: none; } }
   @media (max-width: 1240px) { .tarifas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; } }
@@ -124,6 +139,7 @@ import { entradas, entradasALaVenta } from "../../data/entradas";
     .tarifa[open] .flecha-abrir { transform: rotate(180deg); }
     .incluye { min-height: 0; padding: .2rem 1.2rem 1.2rem; }
     .tarifa-talon { padding: 1rem 1.2rem; }
+    .sello { font-size: 38px; }
   }
   @media (max-width: 680px) { .tarifas { margin-bottom: 3.5rem; } }
 </style>
