@@ -19,9 +19,9 @@ const idPonente = (i: number) => `ponente-${i + 1}`;
     <ul class="rejilla">
       {ponentes.map((p, i) => (
         <li class="ponente">
-          <Silueta n={i} />
+          <Silueta n={i} dibujo={p.dibujo} />
           <h3><button type="button" commandfor={idPonente(i)} command="show-modal" aria-haspopup="dialog">{p.nombre}</button></h3>
-          <p>{p.charla}</p>
+          <p lang={p.idioma}>{p.charla}</p>
         </li>
       ))}
       {Array.from({ length: huecos }, (_, j) => (
@@ -41,12 +41,26 @@ const idPonente = (i: number) => `ponente-${i + 1}`;
   {ponentes.map((p, i) => (
     <VentanaPersona id={idPonente(i)} nombre={p.nombre} subtitulo={p.cargo} redes={p.redes}>
       <Fragment slot="foto">
-        {p.foto ? <Image src={p.foto} alt="" width={320} height={320} /> : <span class="marco"><Silueta n={i} /></span>}
+        {p.foto ? <Image src={p.foto} alt="" width={440} height={440} /> : <span class="marco"><Silueta n={i} dibujo={p.dibujo} /></span>}
       </Fragment>
       <p class="etiqueta">Charla</p>
-      <p class="charla">{p.charla}</p>
-      {p.resumen && <p>{p.resumen}</p>}
-      {p.bio && <p>{p.bio}</p>}
+      <p class="charla" lang={p.idioma}>{p.charla}</p>
+      {(p.resumenGl || p.bioGl) && (
+        <div class="idiomas" role="group" aria-label="Idioma">
+          <button type="button" data-idioma="es" aria-pressed="true">ES<span class="sr-only"> · español</span></button>
+          <button type="button" data-idioma="gl" aria-pressed="false" lang="gl">GL<span class="sr-only"> · galego</span></button>
+        </div>
+      )}
+      <div data-texto="es">
+        {p.resumen && <p>{p.resumen}</p>}
+        {p.bio && <p>{p.bio}</p>}
+      </div>
+      {(p.resumenGl || p.bioGl) && (
+        <div data-texto="gl" lang="gl" hidden>
+          {p.resumenGl && <p>{p.resumenGl}</p>}
+          {p.bioGl && <p>{p.bioGl}</p>}
+        </div>
+      )}
     </VentanaPersona>
   ))}
 
@@ -66,6 +80,10 @@ const idPonente = (i: number) => `ponente-${i + 1}`;
   )}
 </section>
 
+<script>
+  import "../../scripts/ponentes/idioma";
+</script>
+
 <style>
   /* ---------- Rejilla de encapuchados ---------- */
   .rejilla { list-style: none; margin: 0; padding: 1rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.4rem 2.4rem; }
@@ -78,6 +96,21 @@ const idPonente = (i: number) => `ponente-${i + 1}`;
   /* Toda la tarjeta es el botón (el nombre accesible sigue siendo el texto visible) */
   .ponente h3 button::after { content: ""; position: absolute; inset: 0; }
   .ponente > p { margin: 0; color: var(--text-2); }
+
+  /* Botón ES/GL (scripts/ponentes/idioma.ts): el idioma activo, relleno. Sin overflow:hidden en el grupo para
+     no recortar el anillo de foco; cada botón lleva su mitad del redondeo */
+  .idiomas { display: flex; width: fit-content; margin: 0 0 1rem; }
+  .idiomas button {
+    min-width: 3.2rem; padding: .4rem .9rem; cursor: pointer;
+    font: 700 14px/1.2 var(--f-sans); letter-spacing: .08em;
+    color: var(--accent-text); background: none; border: 1.5px solid var(--accent-text);
+  }
+  .idiomas button:first-child { border-radius: 999px 0 0 999px; }
+  .idiomas button:last-child { border-radius: 0 999px 999px 0; border-left: 0; }
+  .idiomas button[aria-pressed="true"] { background: var(--accent-text); color: var(--bg); }
+  @media (forced-colors: active) {
+    .idiomas button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  }
 
   .speaker-cta { margin-top: 5rem; text-align: center; }
   .speaker-cta p { font: 400 26px/1.3 var(--f-head); color: var(--text); margin: 0 0 1.3rem; }

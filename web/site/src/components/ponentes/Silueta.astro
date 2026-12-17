@@ -6,6 +6,7 @@
 // título de al lado. Hover y foco los controla quien la usa (variables --sube y --brillo, de 0 a 1).
 // Sin las de Iria y Matías: tienen poros en la transparencia que el borde dorado convierte en puntos.
 import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import yisus from "../../assets/equipo/yisus-capucha.webp";
 import nacho from "../../assets/equipo/nacho-capucha.webp";
 import tiziana from "../../assets/equipo/tiziana-capucha.webp";
@@ -19,12 +20,14 @@ interface Props {
   n?: number;
   /** Hueco sin ponente: «?» dorado en la sombra de la cara. */
   interrogante?: boolean;
+  /** Dibujo del ponente ya anunciado: se ve a color (sin pintarlo de negro), con la misma luz y el mismo suelo. */
+  dibujo?: ImageMetadata;
 }
-const { n = 0, interrogante = false } = Astro.props;
+const { n = 0, interrogante = false, dibujo } = Astro.props;
 ---
-<span class="silueta" aria-hidden="true">
+<span class:list={["silueta", { dibujado: dibujo }]} aria-hidden="true">
   <span class="luz"></span>
-  <Image class="figura" src={capuchas[n % capuchas.length]} alt="" width={480} height={494} />
+  <Image class="figura" src={dibujo ?? capuchas[n % capuchas.length]} alt="" width={480} height={494} />
   {interrogante && <span class="q">?</span>}
 </span>
 
@@ -44,6 +47,13 @@ const { n = 0, interrogante = false } = Astro.props;
     filter: brightness(0) drop-shadow(0 -1px calc(2px + var(--brillo, 0) * 3px) var(--contraluz-borde));
     transform: translateY(calc(var(--sube, 0) * -6px));
     transition: transform var(--dur) var(--ease), filter var(--dur) var(--ease);
+  }
+  /* Dibujo a color: pegado abajo como las capuchas y con la parte de abajo fundida con una máscara (el dibujo
+     acaba en un corte recto que el suelo solo no tapa; la máscara también se lleva el brillo de ese corte) */
+  .dibujado :global(.figura) {
+    height: 100%; object-fit: contain; object-position: bottom;
+    filter: drop-shadow(0 -1px calc(2px + var(--brillo, 0) * 3px) var(--contraluz-borde));
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 97%);
   }
   /* Suelo: funde el busto (y su borde dorado de abajo) con el fondo */
   .silueta::after {
