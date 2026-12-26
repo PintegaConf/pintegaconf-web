@@ -151,8 +151,9 @@ jobs:
           redir /ediciones/2025 "301 http://localhost:8080/ediciones/2025/"
           grep -q "Lareira Conf 2025" <<< "$(curl -fsS http://localhost:8080/ediciones/)"
           redir /faq "301 https://pintegaconf.es/faq" www.pintegaconf.es
-          # Una ruta inexistente da 404 (y también lleva las cabeceras)
+          # Una ruta inexistente da 404, con la página 404 de la web (y también lleva las cabeceras)
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/no-existe)" = 404
+          grep -q "Aquí se pierde el rastro" <<< "$(curl -s http://localhost:8080/no-existe)"
 
       - name: Registro de nginx
         if: always()
