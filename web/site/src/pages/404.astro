@@ -1,0 +1,47 @@
+---
+// Página de error 404 («Aquí se pierde el rastro», elegida por Matías el 26-12-2026 entre cuatro
+// propuestas): las huellas de la píntega se van borrando hasta un «?». Astro la genera como 404.html
+// y nginx la sirve para cualquier ruta que no exista (error_page en web/nginx.conf).
+import PaginaTexto from "../layouts/PaginaTexto.astro";
+
+const caminos = [
+  { href: "/", titulo: "Inicio" },
+  { href: "/#entradas", titulo: "Entradas" },
+  { href: "/#agenda", titulo: "Agenda" },
+  { href: "/faq/", titulo: "Preguntas frecuentes" },
+  { href: "/ediciones/", titulo: "Ediciones anteriores" },
+];
+---
+<PaginaTexto titulo="Aquí se pierde el rastro" antetitulo="Error 404" descripcion="Esta página no existe." ancho="amplio">
+  <div class="pista" aria-hidden="true">{Array.from({ length: 7 }, () => <i></i>)}<b>?</b></div>
+  <p class="lede">La píntega ha pasado por aquí, pero esta página no existe (o se ha mudado). Prueba por uno de estos caminos:</p>
+  <nav aria-label="Páginas de la web">
+    <ul class="caminos">{caminos.map((c) => <li><a href={c.href}>{c.titulo}</a></li>)}</ul>
+  </nav>
+</PaginaTexto>
+
+<style>
+  /* Pisadas en fila, alternando arriba y abajo como al andar, cada vez más tenues hasta el «?».
+     Sin animación: no hace falta nada para «reducir movimiento» */
+  .pista { display: flex; align-items: center; gap: clamp(6px, 2.5vw, 26px); height: 110px; margin: -.5rem 0 1.5rem; }
+  .pista i {
+    flex: none; width: clamp(28px, 6vw, 46px); aspect-ratio: 59 / 48; background: var(--accent-text);
+    -webkit-mask: url("../assets/marca/huella-sola.svg") center / contain no-repeat;
+            mask: url("../assets/marca/huella-sola.svg") center / contain no-repeat;
+  }
+  .pista i:nth-child(odd) { translate: 0 -16px; rotate: -8deg; }
+  .pista i:nth-child(even) { translate: 0 16px; rotate: 8deg; }
+  .pista i:nth-child(2) { opacity: .87; }
+  .pista i:nth-child(3) { opacity: .74; }
+  .pista i:nth-child(4) { opacity: .61; }
+  .pista i:nth-child(5) { opacity: .48; }
+  .pista i:nth-child(6) { opacity: .35; }
+  .pista i:nth-child(7) { opacity: .22; }
+  .pista b { margin-left: .3rem; font: 700 clamp(44px, 8vw, 64px) / 1 var(--f-head); color: var(--accent-text); }
+  .lede { max-width: 40rem; font-size: 18px; }
+  .caminos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; }
+  .caminos li { margin: 0; }
+  /* 24 px de alto como mínimo: objetivo táctil (WCAG 2.5.8) */
+  .caminos a { display: inline-block; padding: .3rem 0; font: 700 15px var(--f-sans); }
+  @media (forced-colors: active) { .pista i { background: CanvasText; } }
+</style>
