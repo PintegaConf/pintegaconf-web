@@ -2,6 +2,8 @@ import type { ImageMetadata } from "astro";
 import type { NombreRed } from "./iconos-redes";
 import ronaldDibujo from "../assets/ponentes/ronald-dibujo.png";
 import ronaldFoto from "../assets/ponentes/ronald-foto.jpg";
+import miaDibujo from "../assets/ponentes/mia-dibujo.png";
+import miaFoto from "../assets/ponentes/mia-foto.jpg";
 
 export interface Ponente {
   nombre: string;
@@ -46,6 +48,16 @@ export const ponentes: Ponente[] = [
     foto: ronaldFoto,
     idioma: "gl",
     redes: [{ nombre: "LinkedIn", url: "https://www.linkedin.com/in/ronaldtfernandez/" }],
+  },
+  {
+    nombre: "Mia Salazar",
+    cargo: "Software Developer en Eclipse Foundation",
+    charla: "Infinity War: Accesibilidad vs ciberseguridad",
+    resumen:
+      "La accesibilidad abre puertas y la ciberseguridad las cierra. En esta batalla constante, veremos cómo proteger tu web sin dejar a nadie fuera. Encuentra el equilibrio y logra que ambas luchen en el mismo equipo.",
+    bio: "Desarrolladora especializándose en accesibilidad. Soy una persona inquieta, a la que le gusta meterse 'fregaos. Soy mentora en step4ward, escribo artículos y doy charlas. Friki e inquieta por naturaleza, fuera del teclado me gustan el cine, los juegos de mesa y ser dungeon master",
+    dibujo: miaDibujo,
+    foto: miaFoto,
   },
 ];
 export const HUECOS_PONENTES = 12;
