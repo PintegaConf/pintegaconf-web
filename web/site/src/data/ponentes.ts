@@ -31,7 +31,7 @@ export interface Ponente {
 }
 
 // Line-up en el orden en que se muestra. Los huecos que falten hasta HUECOS_PONENTES salen como siluetas
-// con el «?» dorado que abren la ventana «¿Quieres ser tú?».
+// con el «?» dorado («Próximamente»).
 export const ponentes: Ponente[] = [
   {
     nombre: "Ronald Teijeira Fernández",

@@ -91,14 +91,9 @@ const temas = [
         <h2>Charlas y ponentes</h2>
         <PreguntaFaq numero={5} pregunta="Quiero dar una charla. ¿Cómo lo hago?">
           <p>
-            Rellena el <a href={evento.formularioPonentes}>formulario de propuestas de charla</a>.
-            Si tienes dudas, escríbenos a <a href={mailto("Quiero dar una charla en Píntega Conf")}>{evento.email}</a>. Las charlas duran
-            de media entre 30 y 45 minutos, con duraciones variadas según el tema.
+            La convocatoria de ponentes de esta edición ya está cerrada: el cartel está completo y lo iremos anunciando
+            poco a poco en esta web y en redes sociales.
           </p>
-          <p>A los ponentes les ofrecemos:</p>
-          <ul>
-            {evento.ofertaPonentes.map((o, i, todas) => <li>{o}{i < todas.length - 1 ? ";" : "."}</li>)}
-          </ul>
         </PreguntaFaq>
         <PreguntaFaq numero={6} pregunta="¿Se graban las charlas?">
           <p>Sí. Las charlas se graban y se difunden después en la web y en redes sociales.</p>
